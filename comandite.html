@@ -1,1 +1,2023 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Comandite</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@500&display=swap">
+<style>
+:root {
+  --bg: #eceee9;
+  --surface: #f8f9f6;
+  --ink: #18221e;
+  --muted: #58655e;
+  --line: #d0d7cf;
+  --accent: #0e7a6e;
+  --on-accent: #ffffff;
+  --warn: #8f5200;
+  --warn-bg: #fdeccb;
+  --danger: #a8231b;
+  --danger-bg: #fbe3e0;
+  --code-bg: #14201c;
+  --code-fg: #c9f3e2;
+  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-display: 'Pixelify Sans', ui-monospace, 'Courier New', monospace;
+  --f-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1512;
+    --surface: #172019;
+    --ink: #e4ece6;
+    --muted: #98a69d;
+    --line: #2a372f;
+    --accent: #4fd1c0;
+    --on-accent: #07201c;
+    --warn: #f0b64a;
+    --warn-bg: #3a2c0e;
+    --danger: #ff9086;
+    --danger-bg: #3d1a17;
+    --code-bg: #0a0f0d;
+    --code-fg: #bff0dd;
+    color-scheme: dark;
+  }
+}
 
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 var(--f-body);
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-block: 20px 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.credit {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font: 500 12.5px var(--f-mono);
+  color: var(--accent);
+}
+h1 {
+  font: 500 28px/1.15 var(--f-display);
+  letter-spacing: .01em;
+  margin: 0;
+  text-wrap: balance;
+}
+.sub { margin: 4px 0 0; color: var(--muted); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lbl {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.seg {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.seg button {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+select, input[type="text"] {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.hint { margin: 0; font-size: 12.5px; color: var(--muted); }
+.hint.bad { color: var(--danger); font-weight: 500; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.applyrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.applyrow input[type="text"] { width: 110px; font-family: var(--f-mono); }
+.applyrow select { width: auto; }
+.chk { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; font-size: 14px; }
+.chk input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.count { margin-left: auto; font-size: 13px; color: var(--muted); }
+
+.grp {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+.name { display: flex; gap: 10px; align-items: center; min-width: 0; cursor: pointer; }
+.name input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+.t { min-width: 0; display: flex; flex-direction: column; }
+.pt { font-weight: 500; }
+.max { font-size: 12px; color: var(--muted); }
+.stt { font-size: 12px; font-weight: 500; }
+.stt.warn { color: var(--warn); }
+.stt.bad { color: var(--danger); }
+.step { display: flex; align-items: center; gap: 4px; }
+.step button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.step input {
+  width: 68px;
+  min-height: 36px;
+  padding: 4px;
+  text-align: center;
+  font-family: var(--f-mono);
+}
+.row.off .step { opacity: .35; pointer-events: none; }
+.empty { margin: 8px 0 0; color: var(--muted); }
+
+.dock {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, .08);
+}
+.dock-in {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 10px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dock-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dock-top .meta { margin-left: auto; }
+.meta { font: 12px var(--f-mono); color: var(--muted); }
+.cmds { display: flex; flex-direction: column; gap: 6px; max-height: 34vh; overflow-y: auto; }
+.cmd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 8px;
+  background: var(--code-bg);
+  border-radius: 8px;
+}
+.cmd code {
+  min-width: 0;
+  font: 12.5px/1.5 var(--f-mono);
+  color: var(--code-fg);
+  white-space: pre-wrap;
+  word-break: break-all;
+  user-select: all;
+}
+.cmd button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nocmd { margin: 0; padding: 8px; color: var(--muted); }
+.note {
+  margin: 0 0 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.note.warn { background: var(--warn-bg); color: var(--warn); }
+.note.bad { background: var(--danger-bg); color: var(--danger); }
+
+.seg button { padding: 8px 4px; font-size: 14px; }
+textarea {
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 10px;
+  font: 13px/1.5 var(--f-mono);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  resize: vertical;
+}
+textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.full { grid-column: 1 / -1; }
+.ed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  scroll-margin-top: 8px;
+}
+.ed h2 { margin: 0; font: 500 19px/1.2 var(--f-display); }
+.ed .hint { margin-top: 2px; }
+.step.wide input { width: auto; flex: 1; min-width: 0; max-width: 220px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips .btn { min-height: 30px; padding: 3px 10px; font-size: 12.5px; }
+.picks { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pick .d { font-size: 12px; color: var(--muted); }
+.pick[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.pick.go .pt { color: var(--accent); }
+.seg.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
+.sw { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border: 1px solid rgba(0,0,0,.45); border-radius: 3px; }
+.sw.air { border: 1.5px dashed currentColor; }
+.sizes { display: flex; flex-direction: column; gap: 8px; }
+.size { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.view { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.view svg { display: block; width: 100%; height: auto; max-height: 360px; }
+.view .edge { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.view .back { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.view .air { fill: none; stroke: var(--accent); stroke-width: .8; }
+.view .grid { fill: none; stroke: #000; stroke-opacity: .35; stroke-width: .7; }
+.view text { fill: var(--ink); font: 600 12px var(--f-mono); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <header>
+    <p class="credit">criador: Solifo_balls &amp; Canal_de_Solifia</p>
+    <h1>Comandite</h1>
+    <p class="sub">Escolha ou procure um comando, ajuste os números, copie e cole no chat do Minecraft.</p>
+  </header>
+
+  <section class="card" aria-label="Opções">
+    <div class="field">
+      <span class="lbl">Edição</span>
+      <div class="seg" role="group" aria-label="Edição">
+        <button type="button" data-k="ed" data-v="java">Java</button>
+        <button type="button" data-k="ed" data-v="bedrock">Bedrock / PE</button>
+      </div>
+    </div>
+
+    <div class="field" id="verField">
+      <label class="lbl" for="ver">Versão do Java</label>
+      <select id="ver">
+        <option value="new">1.21.5 ou mais novo (inclui 26.x)</option>
+        <option value="mid">1.20.5 a 1.21.4</option>
+        <option value="old">1.13 a 1.20.4</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <span class="lbl">O que fazer</span>
+      <div class="seg grid2" role="group" aria-label="O que fazer">
+        <button type="button" data-k="kind" data-v="ench">Encantamentos</button>
+        <button type="button" data-k="kind" data-v="potion">Poções</button>
+        <button type="button" data-k="kind" data-v="cmd">Comandos</button>
+        <button type="button" data-k="kind" data-v="area">Área (/fill)</button>
+      </div>
+    </div>
+
+    <div class="field" id="modeField">
+      <span class="lbl">Como gerar</span>
+      <div class="seg" role="group" aria-label="Modo">
+        <button type="button" data-k="mode" data-v="item">Dar item</button>
+        <button type="button" data-k="mode" data-v="book">Livro</button>
+        <button type="button" data-k="mode" data-v="hand">Item na mão</button>
+      </div>
+    </div>
+
+    <div class="field" id="pmodeField">
+      <span class="lbl">Como gerar</span>
+      <div class="seg" role="group" aria-label="Modo da poção">
+        <button type="button" data-k="pmode" data-v="item">Dar poção</button>
+        <button type="button" data-k="pmode" data-v="effect">Efeito direto</button>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="field" id="catField">
+        <label class="lbl" for="cat">Tipo</label>
+        <select id="cat">
+          <option value="tool">Ferramenta / arma</option>
+          <option value="armor">Armadura</option>
+          <option value="other">Outros itens</option>
+          <option value="custom">Qualquer item (digitar o ID)</option>
+        </select>
+      </div>
+      <div class="field" id="matField">
+        <label class="lbl" for="mat">Minério / material</label>
+        <select id="mat"></select>
+      </div>
+      <div class="field" id="pieceField">
+        <label class="lbl" for="piece">Peça</label>
+        <select id="piece"></select>
+      </div>
+      <div class="field" id="otherField">
+        <label class="lbl" for="other">Item</label>
+        <select id="other"></select>
+      </div>
+      <div class="field" id="customField">
+        <label class="lbl" for="custom">ID do item</label>
+        <input type="text" id="custom" placeholder="ex: stick" autocapitalize="none" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field" id="ptypeField">
+        <label class="lbl" for="ptype">Tipo de poção</label>
+        <select id="ptype">
+          <option value="potion">Poção (beber)</option>
+          <option value="splash_potion">Poção arremessável</option>
+          <option value="lingering_potion">Poção persistente</option>
+          <option value="tipped_arrow">Flecha com efeito</option>
+        </select>
+      </div>
+      <div class="field" id="targetField">
+        <label class="lbl" for="target">Quem recebe</label>
+        <input type="text" id="target" value="@s" autocapitalize="none" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="enchCard" aria-label="Encantamentos">
+    <div class="field">
+      <label class="lbl" for="q">Buscar encantamento</label>
+      <input type="text" id="q" placeholder="ex: afiada, eficiência" autocomplete="off">
+    </div>
+    <div class="tools">
+      <button type="button" class="btn" id="all">Marcar todos</button>
+      <button type="button" class="btn" id="none">Limpar</button>
+      <button type="button" class="btn" id="maxgame">Máximo do jogo</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="applyrow">
+      <label class="lbl" for="allv">Nível</label>
+      <input type="text" id="allv" inputmode="numeric" placeholder="ex: 255" autocomplete="off">
+      <button type="button" class="btn main" id="apply">Aplicar nos marcados</button>
+    </div>
+    <p class="hint">Você pode digitar qualquer número. O aviso embaixo de cada nome mostra se o jogo aceita.</p>
+    <div id="list"></div>
+    <p class="empty" id="empty" hidden>Nenhum encantamento encontrado.</p>
+  </section>
+
+  <section class="card" id="potCard" aria-label="Poções" hidden>
+    <div class="field">
+      <span class="lbl">Tempo do efeito</span>
+      <div class="applyrow">
+        <input type="text" id="dur" inputmode="numeric" placeholder="ex: 180" autocomplete="off" aria-label="Tempo">
+        <select id="unit" aria-label="Unidade de tempo">
+          <option value="1">segundos</option>
+          <option value="60">minutos</option>
+          <option value="3600">horas</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="inf"> Infinito</label>
+      </div>
+      <p class="hint" id="durinfo"></p>
+    </div>
+    <label class="chk" id="hideField"><input type="checkbox" id="hide"> Esconder partículas</label>
+
+    <div class="field">
+      <label class="lbl" for="pq">Buscar efeito</label>
+      <input type="text" id="pq" placeholder="ex: velocidade, regeneração" autocomplete="off">
+    </div>
+    <div class="tools">
+      <button type="button" class="btn" id="pnone">Limpar</button>
+      <span class="count" id="pcount"></span>
+    </div>
+    <div class="applyrow">
+      <label class="lbl" for="pallv">Nível</label>
+      <input type="text" id="pallv" inputmode="numeric" placeholder="ex: 10" autocomplete="off">
+      <button type="button" class="btn main" id="papply">Aplicar nos marcados</button>
+    </div>
+    <p class="hint">Nível 1 = efeito I, nível 2 = efeito II, e assim por diante. O jogo aceita até 256.</p>
+    <div id="plist"></div>
+    <p class="empty" id="pempty" hidden>Nenhum efeito encontrado.</p>
+  </section>
+
+  <section class="card" id="cmdCard" aria-label="Comandos" hidden>
+    <div class="field">
+      <label class="lbl" for="cq">Buscar comando</label>
+      <input type="text" id="cq" placeholder="ex: tempo, xp, teleporte, noite" autocomplete="off">
+    </div>
+    <div class="ed" id="ced">
+      <div>
+        <h2 id="ctitle"></h2>
+        <p class="hint" id="cdesc"></p>
+      </div>
+      <div class="two" id="cform"></div>
+      <div class="field" id="cnumsWrap" hidden>
+        <span class="lbl">Números do comando</span>
+        <div class="two" id="cnums"></div>
+        <p class="hint" id="cnumsEmpty" hidden>Nenhum número encontrado nesse comando.</p>
+      </div>
+      <p class="hint" id="cnote" hidden></p>
+    </div>
+    <div id="cpicks"></div>
+    <p class="empty" id="cempty" hidden>Nenhum comando encontrado.</p>
+  </section>
+  <section class="card" id="areaCard" aria-label="Área" hidden>
+    <div class="field">
+      <span class="lbl">Bloco</span>
+      <div class="seg grid2" role="group" aria-label="Bloco">
+        <button type="button" data-k="ablock" data-v="air"><span class="sw air"></span>Ar</button>
+        <button type="button" data-k="ablock" data-v="grass_block"><span class="sw" style="background:#6aa843"></span>Grama</button>
+        <button type="button" data-k="ablock" data-v="command_block"><span class="sw" style="background:#c9854a"></span>Bloco de comando</button>
+        <button type="button" data-k="ablock" data-v="barrier"><span class="sw" style="background:#d6453d"></span>Barreira</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="lbl">Tamanho em blocos (1 a 128)</span>
+      <div class="sizes" id="sizes">
+        <div class="size">
+          <label for="aw">Largura</label>
+          <div class="step">
+            <button type="button" data-s="w" data-d="-1" aria-label="Diminuir largura">−</button>
+            <input type="text" id="aw" data-s="w" inputmode="numeric" autocomplete="off">
+            <button type="button" data-s="w" data-d="1" aria-label="Aumentar largura">+</button>
+          </div>
+        </div>
+        <div class="size">
+          <label for="ah">Altura</label>
+          <div class="step">
+            <button type="button" data-s="h" data-d="-1" aria-label="Diminuir altura">−</button>
+            <input type="text" id="ah" data-s="h" inputmode="numeric" autocomplete="off">
+            <button type="button" data-s="h" data-d="1" aria-label="Aumentar altura">+</button>
+          </div>
+        </div>
+        <div class="size">
+          <label for="ad">Comprimento</label>
+          <div class="step">
+            <button type="button" data-s="d" data-d="-1" aria-label="Diminuir comprimento">−</button>
+            <input type="text" id="ad" data-s="d" inputmode="numeric" autocomplete="off">
+            <button type="button" data-s="d" data-d="1" aria-label="Aumentar comprimento">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <span class="lbl">Prévia</span>
+      <div class="view" id="view"></div>
+      <p class="hint" id="ainfo" aria-live="polite"></p>
+    </div>
+    <div class="two">
+      <div class="field">
+        <label class="lbl" for="ay">Onde começa</label>
+        <select id="ay">
+          <option value="0">Na altura dos pés</option>
+          <option value="-1">No chão (troca o piso)</option>
+          <option value="3">3 blocos acima dos pés</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="am">Formato</label>
+        <select id="am">
+          <option value="">Cheio</option>
+          <option value="hollow">Oco (paredes, ar dentro)</option>
+          <option value="outline">Só a casca (mantém o interior)</option>
+          <option value="keep">Só onde tem ar</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">A área nasce 1 bloco ao lado de você, indo para o leste (largura) e para o sul (comprimento).</p>
+  </section>
+</main>
+
+<div class="dock">
+  <div class="dock-in">
+    <div class="dock-top">
+      <span class="lbl">Comando</span>
+      <button type="button" class="btn" id="join" aria-pressed="false" hidden>Juntar tudo</button>
+      <span class="meta" id="meta"></span>
+    </div>
+    <label class="chk" id="nobarWrap" hidden><input type="checkbox" id="nobar"> Sem a barra "/" (para função ou bloco de comando)</label>
+    <div class="cmds" id="cmds"></div>
+    <div id="notes"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+
+  // ---------- encantamentos ----------
+  // id = id do Java. bid = id do Bedrock quando é diferente. j/b = nível máximo normal.
+  var E = [
+    { id: 'protection', pt: 'Proteção', j: 4, b: 4, g: 'Armadura' },
+    { id: 'fire_protection', pt: 'Proteção contra fogo', j: 4, b: 4, g: 'Armadura' },
+    { id: 'blast_protection', pt: 'Proteção contra explosões', j: 4, b: 4, g: 'Armadura' },
+    { id: 'projectile_protection', pt: 'Proteção contra projéteis', j: 4, b: 4, g: 'Armadura' },
+    { id: 'feather_falling', pt: 'Peso-pena', j: 4, b: 4, g: 'Armadura' },
+    { id: 'thorns', pt: 'Espinhos', j: 3, b: 3, g: 'Armadura' },
+    { id: 'respiration', pt: 'Respiração', j: 3, b: 3, g: 'Armadura' },
+    { id: 'aqua_affinity', pt: 'Afinidade aquática', j: 1, b: 1, g: 'Armadura' },
+    { id: 'depth_strider', pt: 'Passos profundos', j: 3, b: 3, g: 'Armadura' },
+    { id: 'frost_walker', pt: 'Passos gelados', j: 2, b: 2, g: 'Armadura' },
+    { id: 'soul_speed', pt: 'Velocidade das almas', j: 3, b: 3, g: 'Armadura' },
+    { id: 'swift_sneak', pt: 'Furtividade veloz', j: 3, b: 3, g: 'Armadura' },
+
+    { id: 'sharpness', pt: 'Afiação', j: 5, b: 5, g: 'Armas' },
+    { id: 'smite', pt: 'Julgamento', j: 5, b: 5, g: 'Armas' },
+    { id: 'bane_of_arthropods', pt: 'Ruína dos artrópodes', j: 5, b: 5, g: 'Armas' },
+    { id: 'knockback', pt: 'Repulsão', j: 2, b: 2, g: 'Armas' },
+    { id: 'fire_aspect', pt: 'Aspecto flamejante', j: 2, b: 2, g: 'Armas' },
+    { id: 'looting', pt: 'Pilhagem', j: 3, b: 3, g: 'Armas' },
+    { id: 'sweeping_edge', pt: 'Ataque abrangente (só Java)', j: 3, b: null, g: 'Armas' },
+    { id: 'lunge', pt: 'Lunge (lança, 1.21.11+)', j: 3, b: 3, g: 'Armas' },
+    { id: 'density', pt: 'Densidade (maça)', j: 5, b: 5, g: 'Armas' },
+    { id: 'breach', pt: 'Brecha (maça)', j: 4, b: 4, g: 'Armas' },
+    { id: 'wind_burst', pt: 'Rajada de vento (maça)', j: 3, b: 3, g: 'Armas' },
+
+    { id: 'efficiency', pt: 'Eficiência', j: 5, b: 5, g: 'Ferramentas' },
+    { id: 'silk_touch', pt: 'Toque suave', j: 1, b: 1, g: 'Ferramentas' },
+    { id: 'fortune', pt: 'Fortuna', j: 3, b: 3, g: 'Ferramentas' },
+
+    { id: 'power', pt: 'Força (arco)', j: 5, b: 5, g: 'Arco, besta, tridente e vara' },
+    { id: 'punch', pt: 'Impacto (arco)', j: 2, b: 2, g: 'Arco, besta, tridente e vara' },
+    { id: 'flame', pt: 'Chama (arco)', j: 1, b: 1, g: 'Arco, besta, tridente e vara' },
+    { id: 'infinity', pt: 'Infinidade (arco)', j: 1, b: 1, g: 'Arco, besta, tridente e vara' },
+    { id: 'multishot', pt: 'Tiro múltiplo (besta)', j: 1, b: 1, g: 'Arco, besta, tridente e vara' },
+    { id: 'quick_charge', pt: 'Recarga rápida (besta)', j: 3, b: 3, g: 'Arco, besta, tridente e vara' },
+    { id: 'piercing', pt: 'Perfuração (besta)', j: 4, b: 4, g: 'Arco, besta, tridente e vara' },
+    { id: 'impaling', pt: 'Empalamento (tridente)', j: 5, b: 5, g: 'Arco, besta, tridente e vara' },
+    { id: 'riptide', pt: 'Correnteza (tridente)', j: 3, b: 3, g: 'Arco, besta, tridente e vara' },
+    { id: 'loyalty', pt: 'Lealdade (tridente)', j: 3, b: 3, g: 'Arco, besta, tridente e vara' },
+    { id: 'channeling', pt: 'Condutividade (tridente)', j: 1, b: 1, g: 'Arco, besta, tridente e vara' },
+    { id: 'luck_of_the_sea', pt: 'Sorte do mar (vara)', j: 3, b: 3, g: 'Arco, besta, tridente e vara' },
+    { id: 'lure', pt: 'Isca (vara)', j: 3, b: 3, g: 'Arco, besta, tridente e vara' },
+
+    { id: 'unbreaking', pt: 'Inquebrável', j: 3, b: 3, g: 'Geral' },
+    { id: 'mending', pt: 'Remendo', j: 1, b: 1, g: 'Geral' },
+    { id: 'binding_curse', bid: 'binding', pt: 'Maldição da ligação', j: 1, b: 1, g: 'Geral' },
+    { id: 'vanishing_curse', bid: 'vanishing', pt: 'Maldição do desaparecimento', j: 1, b: 1, g: 'Geral' }
+  ];
+  var GROUPS = ['Armadura', 'Armas', 'Ferramentas', 'Arco, besta, tridente e vara', 'Geral'];
+
+  // ---------- poções / efeitos ----------
+  // n = id numérico (Java 1.13 a 1.20.4). b = id no Bedrock (null = não existe). inst = efeito instantâneo. nw = só 1.21+.
+  var P = [
+    { id: 'speed', n: 1, pt: 'Velocidade' },
+    { id: 'slowness', n: 2, pt: 'Lentidão' },
+    { id: 'haste', n: 3, pt: 'Pressa' },
+    { id: 'mining_fatigue', n: 4, pt: 'Fadiga de mineração' },
+    { id: 'strength', n: 5, pt: 'Força' },
+    { id: 'instant_health', n: 6, pt: 'Cura instantânea', inst: true },
+    { id: 'instant_damage', n: 7, pt: 'Dano instantâneo', inst: true },
+    { id: 'jump_boost', n: 8, pt: 'Super pulo' },
+    { id: 'nausea', n: 9, pt: 'Náusea' },
+    { id: 'regeneration', n: 10, pt: 'Regeneração' },
+    { id: 'resistance', n: 11, pt: 'Resistência' },
+    { id: 'fire_resistance', n: 12, pt: 'Resistência ao fogo' },
+    { id: 'water_breathing', n: 13, pt: 'Respiração aquática' },
+    { id: 'invisibility', n: 14, pt: 'Invisibilidade' },
+    { id: 'blindness', n: 15, pt: 'Cegueira' },
+    { id: 'night_vision', n: 16, pt: 'Visão noturna' },
+    { id: 'hunger', n: 17, pt: 'Fome' },
+    { id: 'weakness', n: 18, pt: 'Fraqueza' },
+    { id: 'poison', n: 19, pt: 'Veneno' },
+    { id: 'wither', n: 20, pt: 'Decomposição (Wither)' },
+    { id: 'health_boost', n: 21, pt: 'Vida extra' },
+    { id: 'absorption', n: 22, pt: 'Absorção' },
+    { id: 'saturation', n: 23, pt: 'Saturação' },
+    { id: 'glowing', n: 24, b: null, pt: 'Brilho (só Java)' },
+    { id: 'levitation', n: 25, pt: 'Levitação' },
+    { id: 'luck', n: 26, b: null, pt: 'Sorte (só Java)' },
+    { id: 'unluck', n: 27, b: null, pt: 'Azar (só Java)' },
+    { id: 'slow_falling', n: 28, pt: 'Queda lenta' },
+    { id: 'conduit_power', n: 29, pt: 'Poder do condutor' },
+    { id: 'dolphins_grace', n: 30, b: null, pt: 'Graça do golfinho (só Java)' },
+    { id: 'bad_omen', n: 31, pt: 'Mau presságio' },
+    { id: 'hero_of_the_village', n: 32, b: 'village_hero', pt: 'Herói da vila' },
+    { id: 'darkness', n: 33, pt: 'Escuridão' },
+    { id: 'trial_omen', pt: 'Presságio de provação (1.21+)', nw: true },
+    { id: 'raid_omen', pt: 'Presságio de invasão (1.21+)', nw: true },
+    { id: 'wind_charged', pt: 'Carga de vento (1.21+)', nw: true },
+    { id: 'weaving', pt: 'Tecelagem (1.21+)', nw: true },
+    { id: 'oozing', pt: 'Gosma (1.21+)', nw: true },
+    { id: 'infested', pt: 'Infestação (1.21+)', nw: true }
+  ];
+
+  // ---------- itens ----------
+  var TOOL_PIECES = [['sword', 'Espada'], ['axe', 'Machado'], ['pickaxe', 'Picareta'], ['shovel', 'Pá'], ['hoe', 'Enxada'], ['spear', 'Lança']];
+  var ARMOR_PIECES = [['helmet', 'Capacete'], ['chestplate', 'Peitoral'], ['leggings', 'Calças'], ['boots', 'Botas']];
+  var TOOL_MATS = [['netherite', 'Netherita'], ['diamond', 'Diamante'], ['iron', 'Ferro'], ['copper', 'Cobre'], ['golden', 'Ouro'], ['stone', 'Pedra'], ['wooden', 'Madeira']];
+  var ARMOR_MATS = [['netherite', 'Netherita'], ['diamond', 'Diamante'], ['iron', 'Ferro'], ['copper', 'Cobre'], ['golden', 'Ouro'], ['chainmail', 'Malha'], ['leather', 'Couro']];
+  var OTHERS = [
+    ['bow', 'Arco'], ['crossbow', 'Besta'], ['trident', 'Tridente'], ['mace', 'Maça'],
+    ['fishing_rod', 'Vara de pescar'], ['shield', 'Escudo'], ['elytra', 'Elitros'],
+    ['shears', 'Tesoura'], ['flint_and_steel', 'Isqueiro'], ['brush', 'Pincel'],
+    ['carrot_on_a_stick', 'Cenoura no palito'], ['warped_fungus_on_a_stick', 'Fungo distorcido no palito'],
+    ['turtle_helmet', 'Capacete de tartaruga'], ['carved_pumpkin', 'Abóbora esculpida'],
+    ['leather_horse_armor', 'Armadura de cavalo de couro'], ['iron_horse_armor', 'Armadura de cavalo de ferro'],
+    ['golden_horse_armor', 'Armadura de cavalo de ouro'], ['diamond_horse_armor', 'Armadura de cavalo de diamante'],
+    ['copper_horse_armor', 'Armadura de cavalo de cobre'], ['wolf_armor', 'Armadura de lobo']
+  ];
+  var PIECES = { tool: TOOL_PIECES, armor: ARMOR_PIECES };
+  var MATS = { tool: TOOL_MATS, armor: ARMOR_MATS };
+
+  var st = {
+    ed: 'java', ver: 'new', kind: 'ench', mode: 'item', pmode: 'item',
+    cat: 'tool', piece: 'sword', mat: 'diamond', other: 'bow', custom: '',
+    ptype: 'potion', target: '@s', q: '', pq: '',
+    sel: { sharpness: '5', unbreaking: '3', mending: '1' },
+    psel: { speed: '2' },
+    dur: '180', unit: '1', inf: false, hide: false,
+    joined: false, nobar: false,
+    csel: 'gamemode', cv: {}, cq: '',
+    ablock: 'grass_block', aw: '5', ah: '3', ad: '5', ay: '0', am: ''
+  };
+
+  // ---------- auxiliares ----------
+  function gameMax(e) { return st.ed === 'java' ? e.j : e.b; }
+  function avail(e) { return st.ed === 'java' || e.b != null; }
+  function jid(e) { return (e.id === 'sweeping_edge' && st.ver === 'old') ? 'sweeping' : e.id; }
+  function bid(e) { return e.bid || e.id; }
+  function lvl(id) {
+    var n = parseInt(st.sel[id], 10);
+    return (n >= 1) ? n : 1;
+  }
+  function target() { return st.target.trim() || '@s'; }
+  function itemId() {
+    if (st.cat === 'tool' || st.cat === 'armor') return st.mat + '_' + st.piece;
+    if (st.cat === 'other') return st.other;
+    var c = st.custom.toLowerCase().replace(/^minecraft:/, '').replace(/[^a-z0-9_]/g, '');
+    return c || 'ID_DO_ITEM';
+  }
+
+  function pavail(e) {
+    if (st.ed === 'java') return !(e.nw && st.ver === 'old');
+    return !('b' in e && e.b === null) && !(e.n == null && false);
+  }
+  function pidB(e) { return ('b' in e && e.b) ? e.b : e.id; }
+  function plvl(id) {
+    var n = parseInt(st.psel[id], 10);
+    return (n >= 1) ? n : 1;
+  }
+  function pm() { return st.ed === 'bedrock' ? 'effect' : st.pmode; }
+  function secs() {
+    var n = parseInt(st.dur, 10);
+    return (n >= 1) ? n * parseInt(st.unit, 10) : null;
+  }
+
+  // ---------- montagem dos seletores de item ----------
+  function fillSel(sel, list, cur) {
+    sel.innerHTML = '';
+    list.forEach(function (it) {
+      var o = document.createElement('option');
+      o.value = it[0]; o.textContent = it[1];
+      sel.appendChild(o);
+    });
+    var ok = list.some(function (it) { return it[0] === cur; });
+    sel.value = ok ? cur : list[0][0];
+    return sel.value;
+  }
+  function refillPieceMat() {
+    if (st.cat === 'tool' || st.cat === 'armor') {
+      st.piece = fillSel($('#piece'), PIECES[st.cat], st.piece);
+      st.mat = fillSel($('#mat'), MATS[st.cat], st.mat);
+    }
+  }
+  st.other = fillSel($('#other'), OTHERS, st.other);
+  refillPieceMat();
+  $('#cat').value = st.cat;
+
+  // ---------- lista de encantamentos ----------
+  var rows = [];
+  var groupEls = {};
+  var list = $('#list');
+  var ROW_HTML =
+    '<label class="name"><input type="checkbox"><span class="t"><span class="pt"></span><span class="max"></span><span class="stt"></span></span></label>' +
+    '<div class="step"><button type="button" data-d="-1" aria-label="Diminuir nível">−</button>' +
+    '<input type="text" inputmode="numeric" aria-label="Nível" autocomplete="off">' +
+    '<button type="button" data-d="1" aria-label="Aumentar nível">+</button></div>';
+  function makeRow(e, parent) {
+    var row = document.createElement('div');
+    row.className = 'row off';
+    row.innerHTML = ROW_HTML;
+    row.dataset.id = e.id;
+    row.querySelector('.pt').textContent = e.pt;
+    parent.appendChild(row);
+    return {
+      e: e, row: row,
+      cb: row.querySelector('input[type=checkbox]'),
+      inp: row.querySelector('.step input'),
+      maxEl: row.querySelector('.max'),
+      stEl: row.querySelector('.stt')
+    };
+  }
+  GROUPS.forEach(function (g) {
+    var h = document.createElement('div');
+    h.className = 'grp'; h.textContent = g;
+    list.appendChild(h);
+    groupEls[g] = { head: h, rows: [] };
+    E.filter(function (e) { return e.g === g; }).forEach(function (e) {
+      var r = makeRow(e, list);
+      rows.push(r);
+      groupEls[g].rows.push(r);
+    });
+  });
+
+  // ---------- lista de efeitos ----------
+  var prows = [];
+  var plist = $('#plist');
+  P.forEach(function (e) { prows.push(makeRow(e, plist)); });
+
+  // ---------- avisos por nível ----------
+  function status(e, id) {
+    var raw = st.sel[id];
+    if (raw === '') return { cls: 'bad', txt: 'digite um número (usando 1)' };
+    var l = lvl(id), gm = gameMax(e);
+    if (l <= gm) return { cls: '', txt: '' };
+    if (st.ed === 'java' && st.mode !== 'hand') {
+      var cap = st.ver === 'old' ? 32767 : 255;
+      if (l <= cap) return { cls: 'warn', txt: 'acima do normal, funciona com /give' };
+      return { cls: 'bad', txt: 'o jogo só aceita até ' + cap };
+    }
+    return { cls: 'bad', txt: 'o /enchant recusa acima de ' + gm };
+  }
+  function pstatus(e, id) {
+    if (st.psel[id] === '') return { cls: 'bad', txt: 'digite um número (usando 1)' };
+    if (plvl(id) > 256) return { cls: 'bad', txt: 'o jogo só aceita até 256' };
+    if (e.inst) return { cls: '', txt: 'instantâneo: o tempo não faz diferença' };
+    return { cls: '', txt: '' };
+  }
+  function durStatus() {
+    if (st.inf) return { cls: '', txt: 'Infinito (∞)' };
+    var s = secs();
+    if (s === null) return { cls: 'bad', txt: 'Digite o tempo (número maior que 0).' };
+    var txt = '= ' + s + ' segundos (' + (s * 20) + ' ticks)';
+    if (pm() === 'effect' && s > 1000000) return { cls: 'bad', txt: txt + ' — o /effect aceita no máximo 1000000 segundos.' };
+    if (pm() === 'item' && s * 20 > 2147483647) return { cls: 'bad', txt: txt + ' — tempo grande demais para a poção.' };
+    return { cls: '', txt: txt };
+  }
+
+  // ---------- comandos ----------
+  function commands() {
+    var t = target();
+    var pairs = E.filter(function (e) { return (e.id in st.sel) && avail(e); })
+      .map(function (e) { return [e, lvl(e.id)]; });
+    var out = [];
+    var item = itemId();
+    if (st.ed === 'java') {
+      if (st.mode === 'hand') {
+        pairs.forEach(function (p) { out.push('/enchant ' + t + ' ' + jid(p[0]) + ' ' + p[1]); });
+      } else {
+        var book = st.mode === 'book';
+        var it = book ? 'enchanted_book' : item;
+        if (!pairs.length) {
+          out.push('/give ' + t + ' ' + it);
+        } else if (st.ver === 'new') {
+          out.push('/give ' + t + ' ' + it + '[' + (book ? 'stored_enchantments' : 'enchantments') + '={' +
+            pairs.map(function (p) { return jid(p[0]) + ':' + p[1]; }).join(',') + '}]');
+        } else if (st.ver === 'mid') {
+          out.push('/give ' + t + ' ' + it + '[' + (book ? 'stored_enchantments' : 'enchantments') + '={levels:{' +
+            pairs.map(function (p) { return '"minecraft:' + jid(p[0]) + '":' + p[1]; }).join(',') + '}}]');
+        } else {
+          out.push('/give ' + t + ' ' + it + '{' + (book ? 'StoredEnchantments' : 'Enchantments') + ':[' +
+            pairs.map(function (p) { return '{id:"minecraft:' + jid(p[0]) + '",lvl:' + p[1] + '}'; }).join(',') + ']}');
+        }
+      }
+    } else {
+      if (st.mode === 'item') out.push('/give ' + t + ' ' + item);
+      if (st.mode === 'book') out.push('/give ' + t + ' enchanted_book');
+      pairs.forEach(function (p) { out.push('/enchant ' + t + ' ' + bid(p[0]) + ' ' + p[1]); });
+    }
+    return { out: out, count: pairs.length };
+  }
+
+  function pcommands() {
+    var t = target();
+    var pairs = P.filter(function (e) { return (e.id in st.psel) && pavail(e); })
+      .map(function (e) { return [e, plvl(e.id)]; });
+    var out = [];
+    if (!pairs.length) return { out: out, count: 0 };
+    var s = st.inf ? null : (secs() || 1);
+    var old = st.ed === 'java' && st.ver === 'old';
+
+    if (pm() === 'item') {
+      var ticks = st.inf ? (old ? 1000000 : -1) : s * 20;
+      if (old) {
+        out.push('/give ' + t + ' ' + st.ptype + '{CustomPotionEffects:[' +
+          pairs.map(function (p) { return '{Id:' + p[0].n + ',Amplifier:' + (p[1] - 1) + ',Duration:' + ticks + '}'; }).join(',') + ']}');
+      } else {
+        out.push('/give ' + t + ' ' + st.ptype + '[potion_contents={custom_effects:[' +
+          pairs.map(function (p) { return '{id:"minecraft:' + p[0].id + '",amplifier:' + (p[1] - 1) + ',duration:' + ticks + '}'; }).join(',') + ']}]');
+      }
+    } else if (st.ed === 'java') {
+      var d = st.inf ? (old ? '1000000' : 'infinite') : String(s);
+      pairs.forEach(function (p) {
+        out.push('/effect give ' + t + ' ' + p[0].id + ' ' + d + ' ' + (p[1] - 1) + (st.hide ? ' true' : ''));
+      });
+    } else {
+      var db = st.inf ? 'infinite' : String(s);
+      pairs.forEach(function (p) {
+        out.push('/effect ' + t + ' ' + pidB(p[0]) + ' ' + db + ' ' + (p[1] - 1) + (st.hide ? ' true' : ''));
+      });
+    }
+    return { out: out, count: pairs.length };
+  }
+
+  function copy(text, btn) {
+    function done(m) {
+      var o = btn.dataset.o || btn.textContent;
+      btn.dataset.o = o; btn.textContent = m;
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.textContent = o; }, 1600);
+    }
+    function fallback() {
+      try {
+        var code = btn.closest('.cmd').querySelector('code');
+        var r = document.createRange(); r.selectNodeContents(code);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        done(document.execCommand('copy') ? 'Copiado' : 'Selecionado');
+      } catch (err) { done('Selecionado'); }
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { done('Copiado'); }, fallback);
+    } catch (err) { fallback(); }
+  }
+
+  var current = [];
+  function joinedText() {
+    return current.map(function (c) { return st.nobar ? c.replace(/^\//, '') : c; }).join('\n');
+  }
+
+  // ---------- área (/fill) ----------
+  var AMAX = 128, FILL_LIMIT = 32768;
+  function asize(k) {
+    var n = parseInt(st['a' + k], 10);
+    return n >= 1 && n <= AMAX ? n : null;
+  }
+  function rel(n) { return n === 0 ? '~' : '~' + n; }
+  // caixa = [x1, y1, z1, x2, y2, z2]; divide ao meio até caber no limite do /fill
+  function splitBox(b, out) {
+    var len = [b[3] - b[0] + 1, b[4] - b[1] + 1, b[5] - b[2] + 1];
+    if (len[0] * len[1] * len[2] <= FILL_LIMIT) { out.push(b); return out; }
+    var i = len.indexOf(Math.max(len[0], len[1], len[2]));
+    var mid = b[i] + Math.floor(len[i] / 2);
+    var p = b.slice(), q = b.slice();
+    p[i + 3] = mid - 1; q[i] = mid;
+    splitBox(p, out); splitBox(q, out);
+    return out;
+  }
+  function acommands() {
+    var w = asize('w'), h = asize('h'), d = asize('d');
+    if (!w || !h || !d) return { out: [], notes: [['bad', 'Cada tamanho precisa ser um número de 1 a ' + AMAX + '.']] };
+    var y = parseInt(st.ay, 10);
+    var box = [1, y, 1, w, y + h - 1, d];
+    var out = [];
+    function add(b, block, mode) {
+      out.push('/fill ' + b.map(function (n) { return rel(n); }).join(' ') + ' ' + block + (mode ? ' ' + mode : ''));
+    }
+    var big = w * h * d > FILL_LIMIT;
+    var shell = st.am === 'hollow' || st.am === 'outline';
+    if (big && shell) {
+      // dividir um "hollow" criaria paredes no meio, então monta face por face
+      var x1 = box[0], y1 = box[1], z1 = box[2], x2 = box[3], y2 = box[4], z2 = box[5];
+      var faces = [[x1, y1, z1, x2, y1, z2], [x1, y2, z1, x2, y2, z2],
+        [x1, y1, z1, x1, y2, z2], [x2, y1, z1, x2, y2, z2],
+        [x1, y1, z1, x2, y2, z1], [x1, y1, z2, x2, y2, z2]];
+      var seen = {};
+      faces.forEach(function (f) {
+        if (!seen[f]) { seen[f] = 1; splitBox(f, []).forEach(function (b) { add(b, st.ablock, ''); }); }
+      });
+      if (st.am === 'hollow' && w > 2 && h > 2 && d > 2) {
+        splitBox([x1 + 1, y1 + 1, z1 + 1, x2 - 1, y2 - 1, z2 - 1], []).forEach(function (b) { add(b, 'air', ''); });
+      }
+    } else {
+      splitBox(box, []).forEach(function (b) { add(b, st.ablock, st.am); });
+    }
+    var notes = [];
+    if (out.length > 1) notes.push(['warn', 'Área grande: são ' + out.length + ' comandos. Cole todos sem sair do lugar.']);
+    if (st.ablock === 'air') notes.push(['warn', 'Ar apaga os blocos que estiverem dentro da área.']);
+    if (st.ablock === 'barrier') notes.push(['', 'A barreira é invisível. Segure um bloco de barreira no criativo para enxergar.']);
+    return { out: out, notes: notes };
+  }
+
+  function drawArea() {
+    var w = asize('w'), h = asize('h'), d = asize('d');
+    var view = $('#view'), info = $('#ainfo');
+    if (!w || !h || !d) { view.innerHTML = ''; view.hidden = true; info.textContent = ''; return; }
+    view.hidden = false;
+    var C = 0.866, VW = 360, VH = 300, PAD = 34;
+    var sc = Math.min((VW - 2 * PAD) / ((w + d) * C), (VH - 2 * PAD) / ((w + d) * 0.5 + h));
+    var ox = VW / 2 - (w - d) * C * sc / 2;
+    var oy = VH / 2 - ((w + d) * 0.5 - h) * sc / 2;
+    function pt(x, y, z) {
+      return (ox + (x - z) * C * sc).toFixed(1) + ',' + (oy + ((x + z) * 0.5 - y) * sc).toFixed(1);
+    }
+    function line(a, b) { return 'M' + pt(a[0], a[1], a[2]) + 'L' + pt(b[0], b[1], b[2]); }
+    function path(cls, dd) { return '<path class="' + cls + '" d="' + dd + '"/>'; }
+    function poly(color, pts) {
+      return '<polygon fill="' + color + '" points="' + pts.map(function (p) { return pt(p[0], p[1], p[2]); }).join(' ') + '"/>';
+    }
+    function marks(n) {
+      var step = Math.ceil(n / 32), a = [];
+      for (var i = 0; i < n; i += step) a.push(i);
+      a.push(n);
+      return a;
+    }
+    // linhas de uma face: o = canto, u e v = eixos (0=x, 1=y, 2=z)
+    function grid(o, u, v) {
+      var size = [w, h, d], dd = '';
+      [[u, v], [v, u]].forEach(function (ax) {
+        marks(size[ax[0]]).forEach(function (i) {
+          var a = o.slice(), b = o.slice();
+          a[ax[0]] = i; b[ax[0]] = i; b[ax[1]] = size[ax[1]];
+          dd += line(a, b);
+        });
+      });
+      return dd;
+    }
+    var air = st.ablock === 'air';
+    var svg = '<svg viewBox="0 0 ' + VW + ' ' + VH + '" role="img" aria-label="Área de ' + w + ' por ' + h + ' por ' + d + ' blocos">';
+    if (air) {
+      svg += path('air', grid([0, 0, 0], 0, 2) + grid([0, 0, 0], 0, 1) + grid([0, 0, 0], 2, 1));
+      svg += path('back', line([0, 0, 0], [w, 0, 0]) + line([0, 0, 0], [0, h, 0]) + line([0, 0, 0], [0, 0, d]));
+    } else {
+      var col = {
+        grass_block: ['#6aa843', '#8a6240', '#74522f'],
+        command_block: ['#d99a5c', '#c9854a', '#a96b38'],
+        barrier: ['#e8635a', '#d6453d', '#b3342d']
+      }[st.ablock];
+      svg += poly(col[0], [[0, h, 0], [w, h, 0], [w, h, d], [0, h, d]]);
+      svg += poly(col[1], [[0, 0, d], [w, 0, d], [w, h, d], [0, h, d]]);
+      svg += poly(col[2], [[w, 0, 0], [w, 0, d], [w, h, d], [w, h, 0]]);
+      svg += path('grid', grid([0, h, 0], 0, 2) + grid([0, 0, d], 0, 1) + grid([w, 0, 0], 2, 1));
+    }
+    svg += path('edge',
+      line([0, h, 0], [w, h, 0]) + line([w, h, 0], [w, h, d]) + line([w, h, d], [0, h, d]) + line([0, h, d], [0, h, 0]) +
+      line([0, 0, d], [w, 0, d]) + line([w, 0, d], [w, 0, 0]) +
+      line([0, 0, d], [0, h, d]) + line([w, 0, d], [w, h, d]) + line([w, 0, 0], [w, h, 0]));
+    function label(p, dx, dy, anchor, text) {
+      var c = pt(p[0], p[1], p[2]).split(',');
+      return '<text x="' + (+c[0] + dx) + '" y="' + (+c[1] + dy) + '" text-anchor="' + anchor + '">' + text + '</text>';
+    }
+    svg += label([w / 2, 0, d], -6, 16, 'end', w);
+    svg += label([w, 0, d / 2], 6, 16, 'start', d);
+    svg += label([0, h / 2, d], -7, 4, 'end', h);
+    view.innerHTML = svg + '</svg>';
+    var vol = w * h * d;
+    info.textContent = w + ' de largura × ' + h + ' de altura × ' + d + ' de comprimento = ' +
+      vol.toLocaleString('pt-BR') + (vol === 1 ? ' bloco' : ' blocos') +
+      (st.am === 'hollow' || st.am === 'outline' ? ' de área total (só as paredes recebem o bloco)' : '') + '.';
+  }
+
+  function renderDock() {
+    var isEnch = st.kind === 'ench';
+    var isCmd = st.kind === 'cmd';
+    var isArea = st.kind === 'area';
+    var cres = isCmd ? ccommands() : null;
+    var ares = isArea ? acommands() : null;
+    var res = isArea ? ares : (isCmd ? cres : (isEnch ? commands() : pcommands()));
+    current = res.out;
+    var joined = st.joined && current.length > 1;
+
+    var box = $('#cmds');
+    box.innerHTML = '';
+    if (!current.length) {
+      var p = document.createElement('p');
+      p.className = 'nocmd';
+      p.textContent = isArea ? 'Corrija o tamanho da área.' : isCmd ? 'Preencha os campos marcados em vermelho.'
+        : (isEnch ? 'Marque pelo menos um encantamento.' : 'Marque pelo menos um efeito.');
+      box.appendChild(p);
+    } else if (joined) {
+      var dj = document.createElement('div'); dj.className = 'cmd';
+      var cj = document.createElement('code'); cj.textContent = joinedText();
+      var bj = document.createElement('button'); bj.type = 'button'; bj.dataset.all = '1'; bj.textContent = 'Copiar tudo';
+      dj.appendChild(cj); dj.appendChild(bj); box.appendChild(dj);
+    } else {
+      current.forEach(function (c, i) {
+        var d = document.createElement('div'); d.className = 'cmd';
+        var code = document.createElement('code'); code.textContent = c;
+        var b = document.createElement('button'); b.type = 'button'; b.dataset.i = String(i); b.textContent = 'Copiar';
+        d.appendChild(code); d.appendChild(b); box.appendChild(d);
+      });
+    }
+
+    var jb = $('#join');
+    jb.hidden = current.length < 2;
+    jb.setAttribute('aria-pressed', String(joined));
+    jb.textContent = joined ? 'Separar' : 'Juntar tudo';
+    $('#nobarWrap').hidden = !joined;
+
+    var oneLong = current.length === 1 && (isCmd || isArea ? true : (isEnch ? (st.ed === 'java' && st.mode !== 'hand') : pm() === 'item'));
+    $('#meta').textContent = oneLong
+      ? current[0].length + ' caracteres'
+      : (current.length > 1 ? current.length + ' comandos' : '');
+
+    var notes = [];
+    var anyBad = false;
+    if (isArea) {
+      notes = ares.notes;
+    } else if (isCmd) {
+      notes = cres.notes.slice();
+      if (cres.bad && !cres.miss) notes.push(['bad', 'Há valores fora do limite do jogo. Veja os avisos em vermelho.']);
+    } else if (isEnch) {
+      if (st.ed === 'java' && st.mode === 'hand') {
+        notes.push(['', 'O /enchant do Java só aceita até o nível máximo do jogo. Para níveis maiores use "Dar item" ou "Livro".']);
+      }
+      if (st.ed === 'java' && st.ver === 'old' && current[0] && current[0].length > 256 && st.mode !== 'hand') {
+        notes.push(['warn', 'Passa de 256 caracteres. Nessa versão pode não caber no chat, use um bloco de comando.']);
+      }
+      if (st.ed === 'bedrock') {
+        if (st.mode === 'book') {
+          notes.push(['', 'O Bedrock não tem comando próprio para livro encantado e o /enchant costuma recusar livros. Se o jogo recusar, use a mesa de encantamentos, a bigorna ou um addon.']);
+        } else {
+          notes.push(['', 'Cole um comando por vez, com o item na mão. O Bedrock recusa níveis acima do máximo no /enchant.']);
+        }
+      }
+      if (st.mode === 'item') {
+        if (st.cat === 'custom' && !st.custom.trim()) {
+          notes.push(['warn', 'Digite o ID do item no lugar de ID_DO_ITEM.']);
+        }
+        if ((st.cat === 'tool' || st.cat === 'armor') && (st.mat === 'copper' || st.piece === 'spear')) {
+          notes.push(['warn', 'O cobre existe a partir do 1.21.9 e a lança a partir do 1.21.11. Em versões mais antigas o comando dá erro.']);
+        }
+      }
+      anyBad = rows.some(function (r) {
+        return avail(r.e) && (r.e.id in st.sel) && status(r.e, r.e.id).cls === 'bad';
+      });
+      if (anyBad) notes.push(['bad', 'Há níveis que o jogo recusa. Veja os avisos em vermelho na lista.']);
+    } else {
+      if (st.ed === 'bedrock') {
+        notes.push(['', 'O Bedrock não dá poção personalizada com /give. Estes comandos aplicam o efeito direto em quem recebe, um por vez.']);
+        if (st.inf) notes.push(['', 'Se o seu Bedrock recusar "infinite", desmarque o infinito e use 1000000 segundos.']);
+      } else if (st.ver === 'old' && st.inf) {
+        notes.push(['warn', 'Nessa versão o infinito é aproximado: usei 1000000 (cerca de 11 dias no /effect e 14 horas na poção).']);
+      }
+      if (st.ed === 'java' && st.ver === 'old' && current[0] && pm() === 'item' && current[0].length > 256) {
+        notes.push(['warn', 'Passa de 256 caracteres. Nessa versão pode não caber no chat, use um bloco de comando.']);
+      }
+      anyBad = durStatus().cls === 'bad' || prows.some(function (r) {
+        return pavail(r.e) && (r.e.id in st.psel) && pstatus(r.e, r.e.id).cls === 'bad';
+      });
+      if (anyBad) notes.push(['bad', 'Há valores que o jogo recusa. Veja os avisos em vermelho.']);
+    }
+    if (joined && st.ed === 'bedrock') {
+      notes.push(['', 'O chat do Bedrock aceita um comando por vez. O texto junto serve para guardar a lista, blocos de comando em cadeia ou um arquivo .mcfunction (marque "sem a barra").']);
+    }
+    var nb = $('#notes'); nb.innerHTML = '';
+    notes.forEach(function (n) {
+      var p2 = document.createElement('p'); p2.className = 'note ' + n[0]; p2.textContent = n[1]; nb.appendChild(p2);
+    });
+    var txt = res.count + (res.count === 1 ? ' marcado' : ' marcados');
+    $('#count').textContent = txt;
+    $('#pcount').textContent = txt;
+  }
+
+  // ---------- catálogo de comandos ----------
+  // g = grupo, pt = nome, d = descrição, k = palavras de busca, ed = só nessa edição, nt = não usa "Quem recebe"
+  // p = campos: t = num | coord | id | name | text | raw | sel ; o = opções [valor, texto, filtro] ; chips = atalhos [texto, valor]
+  // f(c) devolve o comando (ou uma lista deles) ; nf(c) devolve avisos ; c = { ed, java, ver, t, v }
+  function okFlag(fl, c) {
+    if (fl === undefined) return true;
+    if (typeof fl === 'function') return fl(c);
+    if (fl === 'java') return c.java;
+    if (fl === 'bedrock') return !c.java;
+    return true;
+  }
+  function coord(k, l) { return { t: 'coord', k: k, l: l, def: '~' }; }
+  function isCustomEnt(c) { return c.v.e === '__custom'; }
+  function entId(c) { return String(isCustomEnt(c) ? c.v.ec : c.v.e).trim(); }
+  function notOld(c) { return c.ver !== 'old'; }
+  function newNames(c) { return c.java && c.ver === 'new' && c.v.gn === 'new'; }
+  var BOOL = [['true', 'Ligado (true)'], ['false', 'Desligado (false)']];
+
+  var ENT = [['zombie', 'Zumbi'], ['skeleton', 'Esqueleto'], ['creeper', 'Creeper'], ['spider', 'Aranha'],
+    ['enderman', 'Enderman'], ['witch', 'Bruxa'], ['pig', 'Porco'], ['cow', 'Vaca'], ['sheep', 'Ovelha'],
+    ['chicken', 'Galinha'], ['horse', 'Cavalo'], ['villager', 'Aldeão'], ['iron_golem', 'Golem de ferro'],
+    ['wolf', 'Lobo'], ['cat', 'Gato'], ['tnt', 'TNT'], ['lightning_bolt', 'Raio'], ['wither', 'Wither'],
+    ['ender_dragon', 'Dragão do Fim'], ['warden', 'Warden'], ['armor_stand', 'Suporte de armadura']];
+  var ENT_SUMMON = ENT.concat([['__custom', 'Outro (digitar o ID)']]);
+  var ENT_KILL = [['item', 'Itens no chão'], ['xp_orb', 'Orbes de XP'], ['arrow', 'Flechas']]
+    .concat(ENT, [['__custom', 'Outro (digitar o ID)']]);
+
+  // regras: [nome antigo (Java até 1.21.10), nome novo (Java 1.21.11+), texto, filtro]. No Bedrock vale o antigo em minúsculas.
+  var GR = [
+    ['keepInventory', 'keep_inventory', 'Manter itens ao morrer'],
+    ['mobGriefing', 'mob_griefing', 'Mobs destroem blocos'],
+    ['doMobSpawning', 'spawn_mobs', 'Mobs aparecem'],
+    ['doDaylightCycle', 'advance_time', 'Dia e noite passam'],
+    ['doWeatherCycle', 'advance_weather', 'O clima muda'],
+    ['doImmediateRespawn', 'immediate_respawn', 'Renascer na hora'],
+    ['naturalRegeneration', 'natural_health_regeneration', 'Vida regenera sozinha'],
+    ['commandBlockOutput', 'command_block_output', 'Comandos avisam no chat'],
+    ['doInsomnia', 'spawn_phantoms', 'Fantasmas aparecem'],
+    ['fallDamage', 'fall_damage', 'Dano de queda'],
+    ['fireDamage', 'fire_damage', 'Dano de fogo'],
+    ['drowningDamage', 'drowning_damage', 'Dano de afogamento'],
+    ['announceAdvancements', 'show_advancement_messages', 'Avisar conquistas no chat', 'java'],
+    ['pvp', 'pvp', 'PvP (jogador bate em jogador)', function (c) { return !c.java || newNames(c); }],
+    ['showCoordinates', null, 'Mostrar coordenadas na tela', 'bedrock']
+  ];
+  var GN = [
+    ['randomTickSpeed', 'random_tick_speed', 'Velocidade de crescimento (padrão 3)', '3'],
+    ['playersSleepingPercentage', 'players_sleeping_percentage', '% de jogadores dormindo para pular a noite (padrão 100)', '100'],
+    ['spawnRadius', 'respawn_radius', 'Raio de renascimento (padrão 10)', '10'],
+    ['maxCommandChainLength', 'max_command_sequence_length', 'Limite de comandos em cadeia (padrão 65536)', '65536']
+  ];
+  function grName(r, c) {
+    if (!c.java) return r[0].toLowerCase();
+    return (newNames(c) && r[1]) ? r[1] : r[0];
+  }
+  var GN_PARAM = {
+    t: 'sel', k: 'gn', l: 'Nomes das regras (Java)', def: 'new',
+    o: [['new', '1.21.11 ou mais novo (inclui 26.x)'], ['old', 'até 1.21.10']],
+    when: function (c) { return c.java && c.ver === 'new'; }
+  };
+
+  var ATTR = [
+    ['max_health', 'Vida máxima (padrão 20)', '20'],
+    ['movement_speed', 'Velocidade (padrão 0.1)', '0.1'],
+    ['attack_damage', 'Dano de ataque (padrão 1)', '1'],
+    ['attack_speed', 'Velocidade de ataque (padrão 4)', '4'],
+    ['armor', 'Armadura (padrão 0)', '0'],
+    ['armor_toughness', 'Resistência da armadura (padrão 0)', '0'],
+    ['luck', 'Sorte (padrão 0)', '0'],
+    ['scale', 'Tamanho (padrão 1)', '1', 'generic', true],
+    ['gravity', 'Gravidade (padrão 0.08)', '0.08', 'generic', true],
+    ['step_height', 'Altura de degrau (padrão 0.6)', '0.6', 'generic', true],
+    ['jump_strength', 'Força do pulo (padrão 0.42)', '0.42', 'generic', true],
+    ['safe_fall_distance', 'Queda segura em blocos (padrão 3)', '3', 'generic', true],
+    ['block_interaction_range', 'Alcance de blocos (padrão 4.5)', '4.5', 'player', true],
+    ['entity_interaction_range', 'Alcance de ataque (padrão 3)', '3', 'player', true]
+  ];
+  function attrOf(id) { return ATTR.filter(function (a) { return a[0] === id; })[0] || ATTR[0]; }
+
+  function fillNote(c) {
+    var ks = ['x1', 'y1', 'z1', 'x2', 'y2', 'z2'], n = [];
+    for (var i = 0; i < ks.length; i++) {
+      var s = String(c.v[ks[i]]).trim();
+      if (!/^-?\d+$/.test(s)) return [];
+      n.push(parseInt(s, 10));
+    }
+    var vol = (Math.abs(n[3] - n[0]) + 1) * (Math.abs(n[4] - n[1]) + 1) * (Math.abs(n[5] - n[2]) + 1);
+    return vol > 32768
+      ? [['warn', 'Essa área tem ' + vol + ' blocos. O limite padrão do /fill é 32768 por comando, divida em partes menores.']]
+      : [['', 'Área: ' + vol + ' blocos.']];
+  }
+
+  var CMDS = [
+    { id: 'g_area', g: 'Geradores', pt: 'Área com prévia (/fill)', d: 'Escolha o tamanho e veja as linhas antes de colocar',
+      k: 'fill area preencher tamanho ar grama bloco de comando barreira previa bedrock', go: 'area', p: [] },
+    { id: 'g_ench', g: 'Geradores', pt: 'Encantar item', d: 'Encantamentos com qualquer nível, em item ou livro',
+      k: 'encantamento enchant afiacao eficiencia livro nivel', go: 'ench', p: [] },
+    { id: 'g_pot', g: 'Geradores', pt: 'Poções e efeitos', d: 'Poção personalizada ou /effect com tempo e nível',
+      k: 'pocao potion effect efeito velocidade regeneracao', go: 'potion', p: [] },
+
+    { id: 'gamemode', g: 'Jogador', pt: 'Mudar o modo de jogo', d: 'Criativo, sobrevivência, aventura',
+      k: 'gamemode criativo sobrevivencia aventura espectador',
+      p: [{ t: 'sel', k: 'm', l: 'Modo', def: 'creative', o: [['survival', 'Sobrevivência'], ['creative', 'Criativo'],
+        ['adventure', 'Aventura'], ['spectator', 'Espectador (só Java)', 'java']] }],
+      f: function (c) { return '/gamemode ' + c.v.m + ' ' + c.t; } },
+
+    { id: 'xp_add', g: 'Jogador', pt: 'Dar ou tirar XP', d: 'Níveis ou pontos. Número negativo tira.',
+      k: 'xp experiencia nivel level pontos',
+      p: [{ t: 'num', k: 'n', l: 'Quantidade', def: '30', min: -2147483647, max: 2147483647,
+        chips: [['10', '10'], ['30', '30'], ['100', '100'], ['1000', '1000']] },
+        { t: 'sel', k: 'u', l: 'Unidade', def: 'levels', o: [['levels', 'Níveis'], ['points', 'Pontos']] }],
+      f: function (c) {
+        if (c.java) return '/experience add ' + c.t + ' ' + c.v.n + ' ' + c.v.u;
+        return '/xp ' + c.v.n + (c.v.u === 'levels' ? 'L' : '') + ' ' + c.t;
+      } },
+
+    { id: 'xp_set', g: 'Jogador', pt: 'Definir o XP exato', d: 'Põe o XP num valor, em vez de somar', ed: 'java',
+      k: 'xp experiencia set definir nivel',
+      p: [{ t: 'num', k: 'n', l: 'Valor', def: '100', min: 0, max: 2147483647 },
+        { t: 'sel', k: 'u', l: 'Unidade', def: 'levels', o: [['levels', 'Níveis'], ['points', 'Pontos']] }],
+      f: function (c) { return '/experience set ' + c.t + ' ' + c.v.n + ' ' + c.v.u; } },
+
+    { id: 'give', g: 'Jogador', pt: 'Dar item com quantidade', d: 'Qualquer item, na quantidade que quiser',
+      k: 'give item dar pegar quantidade stack',
+      p: [{ t: 'id', k: 'i', l: 'ID do item', def: 'diamond', ph: 'ex: diamond' },
+        { t: 'num', k: 'n', l: 'Quantidade', def: '64', min: 1, max: function (c) { return c.java ? 2147483647 : 32767; },
+          chips: [['1', '1'], ['16', '16'], ['64', '64'], ['640', '640']] }],
+      f: function (c) { return '/give ' + c.t + ' ' + c.v.i + ' ' + c.v.n; } },
+
+    { id: 'clear', g: 'Jogador', pt: 'Limpar inventário', d: 'Tira tudo ou só um item e quantidade',
+      k: 'clear limpar inventario remover tirar item',
+      p: [{ t: 'id', k: 'i', l: 'Item (vazio = tudo)', def: '', opt: true, ph: 'ex: cobblestone' },
+        { t: 'num', k: 'n', l: 'Quantidade (vazio = todos, 0 = só contar)', def: '', opt: true, min: 0, max: 2147483647 }],
+      f: function (c) {
+        var i = c.v.i.trim(), n = c.v.n.trim();
+        if (!i) return '/clear ' + c.t;
+        if (c.java) return '/clear ' + c.t + ' ' + i + (n !== '' ? ' ' + n : '');
+        return '/clear ' + c.t + ' ' + i + (n !== '' ? ' -1 ' + n : '');
+      } },
+
+    { id: 'effect_clear', g: 'Jogador', pt: 'Remover todos os efeitos', d: 'Tira poções e efeitos ativos',
+      k: 'effect efeito limpar remover leite',
+      p: [], f: function (c) { return c.java ? '/effect clear ' + c.t : '/effect ' + c.t + ' clear'; } },
+
+    { id: 'kill', g: 'Jogador', pt: 'Matar jogador ou alvo', d: 'Usa o campo "Quem recebe"', k: 'kill matar morrer suicidio',
+      p: [], f: function (c) { return '/kill ' + c.t; } },
+
+    { id: 'tp', g: 'Jogador', pt: 'Teleportar para coordenadas', d: 'Use ~ para a posição atual, ~10 = 10 blocos adiante',
+      k: 'tp teleport teleportar coordenadas x y z ir',
+      p: [coord('x', 'X'), coord('y', 'Y'), coord('z', 'Z')],
+      f: function (c) { return '/tp ' + c.t + ' ' + c.v.x + ' ' + c.v.y + ' ' + c.v.z; } },
+
+    { id: 'tp_player', g: 'Jogador', pt: 'Teleportar até um jogador', d: 'Leva o alvo até outro jogador',
+      k: 'tp teleport teleportar jogador player ir',
+      p: [{ t: 'name', k: 'd', l: 'Nome do jogador de destino', def: '', ph: 'ex: Steve' }],
+      f: function (c) { return '/tp ' + c.t + ' ' + c.v.d.trim(); } },
+
+    { id: 'spawnpoint', g: 'Jogador', pt: 'Definir ponto de renascimento', d: 'Onde o alvo volta ao morrer',
+      k: 'spawnpoint spawn renascer cama respawn',
+      p: [coord('x', 'X'), coord('y', 'Y'), coord('z', 'Z')],
+      f: function (c) { return '/spawnpoint ' + c.t + ' ' + c.v.x + ' ' + c.v.y + ' ' + c.v.z; } },
+
+    { id: 'attribute', g: 'Jogador', pt: 'Mudar atributo (vida, velocidade, tamanho)', d: 'Vida máxima, velocidade, alcance e mais', ed: 'java', dyn: true,
+      k: 'attribute atributo vida velocidade tamanho scale gravidade pulo alcance health speed',
+      p: [{ t: 'sel', k: 'a', l: 'Atributo', def: 'max_health',
+        o: ATTR.map(function (a) { return [a[0], a[1] + (a[4] ? ' · 1.20.5+' : ''), a[4] ? notOld : undefined]; }) },
+        { t: 'num', k: 'v', l: 'Valor', def: '20', dec: true, min: 0 }],
+      on: function (c, k) { if (k === 'a') c.v.v = attrOf(c.v.a)[2]; },
+      f: function (c) {
+        var a = attrOf(c.v.a);
+        var pre = c.ver === 'new' ? '' : (a[3] || 'generic') + '.';
+        return '/attribute ' + c.t + ' ' + pre + a[0] + ' base set ' + c.v.v;
+      },
+      nf: function (c) {
+        return c.ver === 'mid' ? [['', 'Do 1.21.2 ao 1.21.4 o jogo usa o nome sem "generic." ou "player.". Se der erro, apague essa parte.']] : [];
+      } },
+
+    { id: 'time_set', g: 'Mundo', pt: 'Mudar a hora do dia', d: '24000 ticks = 1 dia inteiro',
+      k: 'time set hora dia noite tempo manha tarde meia-noite',
+      p: [{ t: 'num', k: 'n', l: 'Hora (ticks)', def: '1000', min: 0, max: 2147483647,
+        chips: [['Dia', '1000'], ['Meio-dia', '6000'], ['Pôr do sol', '12000'], ['Noite', '13000'], ['Meia-noite', '18000'], ['Amanhecer', '23000']] }],
+      nt: true, f: function (c) { return '/time set ' + c.v.n; } },
+
+    { id: 'time_add', g: 'Mundo', pt: 'Avançar o tempo', d: 'Soma ticks à hora atual',
+      k: 'time add avancar tempo passar dia',
+      p: [{ t: 'num', k: 'n', l: 'Ticks para avançar', def: '6000', min: 0, max: 2147483647,
+        chips: [['1 hora (1000)', '1000'], ['Meio dia (12000)', '12000'], ['1 dia (24000)', '24000']] }],
+      nt: true, f: function (c) { return '/time add ' + c.v.n; } },
+
+    { id: 'weather', g: 'Mundo', pt: 'Mudar o clima', d: 'Sol, chuva ou tempestade, com duração',
+      k: 'weather clima chuva sol tempestade trovao',
+      p: [{ t: 'sel', k: 'w', l: 'Clima', def: 'clear', o: [['clear', 'Limpo'], ['rain', 'Chuva'], ['thunder', 'Tempestade']] },
+        { t: 'num', k: 'd', l: 'Duração em segundos (vazio = padrão)', def: '', opt: true, min: 1, max: 50000,
+          chips: [['1 min', '60'], ['5 min', '300'], ['10 min', '600'], ['1 hora', '3600']] }],
+      nt: true,
+      f: function (c) {
+        var s = c.v.d.trim();
+        return '/weather ' + c.v.w + (s !== '' ? ' ' + (parseInt(s, 10) * 20) : '');
+      } },
+
+    { id: 'difficulty', g: 'Mundo', pt: 'Mudar a dificuldade', d: 'Pacífico, fácil, normal ou difícil', k: 'difficulty dificuldade pacifico facil dificil',
+      p: [{ t: 'sel', k: 'd', l: 'Dificuldade', def: 'normal', o: [['peaceful', 'Pacífico'], ['easy', 'Fácil'], ['normal', 'Normal'], ['hard', 'Difícil']] }],
+      nt: true, f: function (c) { return '/difficulty ' + c.v.d; } },
+
+    { id: 'gamerule_bool', g: 'Mundo', pt: 'Regra do jogo (liga/desliga)', d: 'Manter itens ao morrer, mobs, ciclo do dia...', dyn: true,
+      k: 'gamerule regra keepinventory mobgriefing dia noite clima fogo pvp coordenadas',
+      p: [GN_PARAM,
+        { t: 'sel', k: 'r', l: 'Regra', def: '0', o: GR.map(function (r, i) { return [String(i), r[2], r[3]]; }) },
+        { t: 'sel', k: 'b', l: 'Valor', def: 'true', o: BOOL }],
+      nt: true,
+      f: function (c) { return '/gamerule ' + grName(GR[parseInt(c.v.r, 10)], c) + ' ' + c.v.b; } },
+
+    { id: 'gamerule_num', g: 'Mundo', pt: 'Regra do jogo (número)', d: 'Velocidade de crescimento, sono, raio de renascimento', dyn: true,
+      k: 'gamerule regra randomtickspeed crescimento plantas dormir sono spawnradius',
+      p: [GN_PARAM,
+        { t: 'sel', k: 'r', l: 'Regra', def: '0', o: GN.map(function (r, i) { return [String(i), r[2]]; }) },
+        { t: 'num', k: 'n', l: 'Valor', def: '3', min: 0, max: 2147483647,
+          chips: [['0', '0'], ['3', '3'], ['20', '20'], ['100', '100'], ['1000', '1000']] }],
+      on: function (c, k) { if (k === 'r') c.v.n = GN[parseInt(c.v.r, 10)][3]; },
+      nt: true,
+      f: function (c) { return '/gamerule ' + grName(GN[parseInt(c.v.r, 10)], c) + ' ' + c.v.n; } },
+
+    { id: 'wb_set', g: 'Mundo', pt: 'Tamanho da borda do mundo', d: 'Diâmetro em blocos, com tempo opcional', ed: 'java',
+      k: 'worldborder borda mundo limite tamanho',
+      p: [{ t: 'num', k: 'n', l: 'Tamanho em blocos', def: '1000', min: 1, max: 59999968,
+        chips: [['100', '100'], ['1000', '1000'], ['10000', '10000'], ['Máximo', '59999968']] },
+        { t: 'num', k: 's', l: 'Demora para mudar, em segundos (vazio = na hora)', def: '', opt: true, min: 0, max: 2147483647 }],
+      nt: true,
+      f: function (c) { return '/worldborder set ' + c.v.n + (c.v.s.trim() !== '' ? ' ' + c.v.s : ''); } },
+
+    { id: 'wb_center', g: 'Mundo', pt: 'Centro da borda do mundo', d: 'Onde a borda fica centralizada', ed: 'java',
+      k: 'worldborder borda mundo centro center',
+      p: [coord('x', 'X'), coord('z', 'Z')], nt: true,
+      f: function (c) { return '/worldborder center ' + c.v.x + ' ' + c.v.z; } },
+
+    { id: 'worldspawn', g: 'Mundo', pt: 'Ponto inicial do mundo', d: 'Onde todo mundo nasce no começo',
+      k: 'setworldspawn spawn mundo inicio nascer',
+      p: [coord('x', 'X'), coord('y', 'Y'), coord('z', 'Z')], nt: true,
+      f: function (c) { return '/setworldspawn ' + c.v.x + ' ' + c.v.y + ' ' + c.v.z; } },
+
+    { id: 'setblock', g: 'Construção', pt: 'Colocar um bloco', d: 'Um bloco numa posição',
+      k: 'setblock bloco colocar construir',
+      p: [coord('x', 'X'), coord('y', 'Y'), coord('z', 'Z'),
+        { t: 'id', k: 'b', l: 'ID do bloco', def: 'stone', ph: 'ex: stone' },
+        { t: 'sel', k: 'm', l: 'Modo', def: '', o: [['', 'Substituir (padrão)'], ['destroy', 'Quebrar o que tiver antes'], ['keep', 'Só se estiver vazio']] }],
+      nt: true,
+      f: function (c) { return '/setblock ' + c.v.x + ' ' + c.v.y + ' ' + c.v.z + ' ' + c.v.b + (c.v.m ? ' ' + c.v.m : ''); } },
+
+    { id: 'fill', g: 'Construção', pt: 'Preencher uma área', d: 'Enche um cubo de blocos entre dois cantos',
+      k: 'fill preencher area cubo bloco construir limpar ar',
+      p: [coord('x1', 'Canto 1 X'), coord('y1', 'Canto 1 Y'), coord('z1', 'Canto 1 Z'),
+        coord('x2', 'Canto 2 X'), coord('y2', 'Canto 2 Y'), coord('z2', 'Canto 2 Z'),
+        { t: 'id', k: 'b', l: 'ID do bloco (air = apagar)', def: 'stone', ph: 'ex: stone' },
+        { t: 'sel', k: 'm', l: 'Modo', def: '', o: [['', 'Substituir tudo (padrão)'], ['hollow', 'Oco: casca por fora, ar dentro'],
+          ['outline', 'Só a casca, mantém o interior'], ['destroy', 'Quebrar blocos (dropa itens)'], ['keep', 'Só onde tem ar']] }],
+      nt: true, nf: fillNote,
+      f: function (c) {
+        return '/fill ' + c.v.x1 + ' ' + c.v.y1 + ' ' + c.v.z1 + ' ' + c.v.x2 + ' ' + c.v.y2 + ' ' + c.v.z2 + ' ' + c.v.b + (c.v.m ? ' ' + c.v.m : '');
+      } },
+
+    { id: 'summon', g: 'Entidades', pt: 'Invocar mobs', d: 'Cria mobs, raios, TNT... com quantidade',
+      k: 'summon invocar spawnar mob criar zumbi creeper raio tnt golem vila',
+      p: [{ t: 'sel', k: 'e', l: 'O que invocar', def: 'zombie', o: ENT_SUMMON },
+        { t: 'id', k: 'ec', l: 'ID da entidade', def: '', ph: 'ex: bee', when: isCustomEnt },
+        coord('x', 'X'), coord('y', 'Y'), coord('z', 'Z'),
+        { t: 'num', k: 'n', l: 'Quantidade (repete o comando)', def: '1', min: 1, max: 50,
+          chips: [['1', '1'], ['5', '5'], ['10', '10'], ['50', '50']] }],
+      nt: true, dyn: true,
+      f: function (c) {
+        var one = '/summon ' + entId(c) + ' ' + c.v.x + ' ' + c.v.y + ' ' + c.v.z;
+        var n = Math.max(1, Math.min(50, parseInt(c.v.n, 10) || 1)), out = [];
+        for (var i = 0; i < n; i++) out.push(one);
+        return out;
+      },
+      nf: function (c) { return parseInt(c.v.n, 10) > 1 ? [['', 'Use "Juntar tudo" para copiar todos de uma vez.']] : []; } },
+
+    { id: 'kill_ent', g: 'Entidades', pt: 'Matar entidades', d: 'Mata um tipo de mob ou item, dentro de um raio', dyn: true,
+      k: 'kill matar entidades mobs itens limpar chao raio zumbi',
+      p: [{ t: 'sel', k: 'e', l: 'Tipo', def: 'zombie', o: ENT_KILL },
+        { t: 'id', k: 'ec', l: 'ID da entidade', def: '', ph: 'ex: bee', when: isCustomEnt },
+        { t: 'num', k: 'r', l: 'Raio em blocos (vazio = mundo todo)', def: '50', opt: true, min: 1, max: 1000000,
+          chips: [['20', '20'], ['50', '50'], ['100', '100'], ['500', '500']] }],
+      nt: true,
+      f: function (c) {
+        var r = c.v.r.trim();
+        var sel = c.java ? '@e[type=' + entId(c) + (r ? ',distance=..' + r : '') + ']'
+          : '@e[type=' + entId(c) + (r ? ',r=' + r : '') + ']';
+        return '/kill ' + sel;
+      },
+      nf: function () { return [['', 'O raio conta a partir de quem executa o comando.']]; } },
+
+    { id: 'title', g: 'Tela e chat', pt: 'Título na tela', d: 'Título grande, subtítulo e tempos de animação',
+      k: 'title titulo tela subtitulo anunciar mensagem',
+      p: [{ t: 'text', k: 'x', l: 'Título', def: 'Olá!', ph: 'texto do título' },
+        { t: 'text', k: 's', l: 'Subtítulo (opcional)', def: '', opt: true },
+        { t: 'num', k: 'a', l: 'Entrada (ticks)', def: '10', min: 0, max: 2147483647 },
+        { t: 'num', k: 'm', l: 'Fica na tela (ticks)', def: '70', min: 0, max: 2147483647,
+          chips: [['2 s', '40'], ['3.5 s', '70'], ['5 s', '100'], ['10 s', '200']] },
+        { t: 'num', k: 'z', l: 'Saída (ticks)', def: '20', min: 0, max: 2147483647 }],
+      f: function (c) {
+        var o = ['/title ' + c.t + ' times ' + c.v.a + ' ' + c.v.m + ' ' + c.v.z];
+        function txt(s) { return c.java ? '{"text":' + JSON.stringify(s) + '}' : s; }
+        if (c.v.s.trim()) o.push('/title ' + c.t + ' subtitle ' + txt(c.v.s.trim()));
+        o.push('/title ' + c.t + ' title ' + txt(c.v.x.trim()));
+        return o;
+      },
+      nf: function () { return [['', '20 ticks = 1 segundo. Cole os comandos na ordem.']]; } },
+
+    { id: 'say', g: 'Tela e chat', pt: 'Falar no chat', d: 'Mensagem para todos', k: 'say falar chat mensagem avisar',
+      p: [{ t: 'text', k: 'x', l: 'Mensagem', def: 'Olá, pessoal!' }], nt: true,
+      f: function (c) { return '/say ' + c.v.x.trim(); } },
+
+    { id: 'admin', g: 'Servidor', pt: 'Op, deop e expulsar', d: 'Dar ou tirar operador, expulsar jogador',
+      k: 'op deop kick expulsar operador admin',
+      p: [{ t: 'sel', k: 'a', l: 'Ação', def: 'op', o: [['op', 'Dar operador (op)'], ['deop', 'Tirar operador (deop)'], ['kick', 'Expulsar (kick)']] },
+        { t: 'name', k: 'n', l: 'Nome do jogador', def: '', ph: 'ex: Steve' }],
+      nt: true, f: function (c) { return '/' + c.v.a + ' ' + c.v.n.trim(); } },
+
+    { id: 'custom', g: 'Livre', pt: 'Qualquer comando (editar números)', d: 'Cole ou escreva um comando e mude os números dele',
+      k: 'livre qualquer custom proprio colar editar numeros modificar',
+      n: 'Escreva ou cole qualquer comando. Os números dele aparecem abaixo, cada um com campo e botões + e −.',
+      p: [{ t: 'raw', k: 'raw', l: 'Comando', def: '/give @s golden_apple 16', ph: 'ex: /effect give @s speed 60 2' }],
+      nt: true,
+      f: function (c) { var r = c.v.raw.trim().replace(/^\/+/, ''); return r ? '/' + r : ''; } }
+  ];
+  var CUSTOM = CMDS.filter(function (m) { return m.id === 'custom'; })[0];
+
+  function byId(id) { return CMDS.filter(function (m) { return m.id === id; })[0]; }
+  function curCmd() { return byId(st.csel); }
+  function cmdAvail(m) { return !m.ed || m.ed === st.ed; }
+  function cvals(m) {
+    var o = st.cv[m.id];
+    if (!o) {
+      o = {};
+      m.p.forEach(function (p) { o[p.k] = p.def !== undefined ? p.def : ''; });
+      st.cv[m.id] = o;
+    }
+    return o;
+  }
+  function cctx(m) { return { ed: st.ed, java: st.ed === 'java', ver: st.ver, t: target(), v: cvals(m) }; }
+  function pvis(p, c) {
+    if (p.ed && p.ed !== c.ed) return false;
+    return !p.when || p.when(c);
+  }
+  function optsOf(p, c) { return p.o.filter(function (o) { return okFlag(o[2], c); }); }
+  function lim(p, key, c) { var x = p[key]; return typeof x === 'function' ? x(c) : x; }
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+
+  // valida um campo. block = não dá para montar o comando; bad = mostrar aviso em vermelho
+  function check(p, c) {
+    if (p.t === 'sel') return {};
+    var val = String(c.v[p.k]).trim();
+    if (val === '') return p.opt ? {} : { block: true, bad: true, msg: 'preencha este campo' };
+    if (p.t === 'num') {
+      if (!/^-?\d+(\.\d+)?$/.test(val) || (!p.dec && val.indexOf('.') !== -1)) return { block: true, bad: true, msg: 'digite um número' };
+      var n = parseFloat(val), mn = lim(p, 'min', c), mx = lim(p, 'max', c);
+      if (mn !== undefined && n < mn) return { bad: true, msg: 'mínimo ' + mn };
+      if (mx !== undefined && n > mx) return { bad: true, msg: 'máximo ' + mx };
+    }
+    if (p.t === 'coord' && !/^([~^]-?\d*\.?\d*|-?\d+\.?\d*)$/.test(val)) return { block: true, bad: true, msg: 'use um número ou ~' };
+    return {};
+  }
+  function clean(p, v) {
+    if (p.t === 'num') {
+      var neg = p.min === undefined || p.min < 0;
+      var s = v.replace(p.dec ? /[^0-9.\-]/g : /[^0-9\-]/g, '');
+      var lead = neg && s.charAt(0) === '-' ? '-' : '';
+      var rest = s.replace(/-/g, '');
+      if (p.dec) { var seen = false; rest = rest.replace(/\./g, function (x) { if (seen) return ''; seen = true; return x; }); }
+      return (lead + rest).slice(0, 12);
+    }
+    if (p.t === 'coord') return v.replace(/[^0-9~^.\-]/g, '').slice(0, 12);
+    if (p.t === 'id') return v.toLowerCase().replace(/[^a-z0-9_:\/.]/g, '').slice(0, 60);
+    if (p.t === 'name') return v.replace(/[^A-Za-z0-9_]/g, '').slice(0, 32);
+    return v.slice(0, p.t === 'raw' ? 600 : 120);
+  }
+
+  var cform = { key: '', rows: [], picks: '' };
+
+  function buildForm(m) {
+    var box = $('#cform');
+    box.innerHTML = '';
+    cform.rows = [];
+    var c = cctx(m);
+    m.p.forEach(function (p) {
+      var w = document.createElement('div');
+      w.className = 'field' + (p.t === 'raw' || p.t === 'text' ? ' full' : '');
+      var lb = document.createElement('label');
+      lb.className = 'lbl';
+      lb.textContent = p.l;
+      lb.htmlFor = 'cf_' + p.k;
+      w.appendChild(lb);
+      var inp;
+      if (p.t === 'sel') {
+        inp = document.createElement('select');
+        var os = optsOf(p, c);
+        os.forEach(function (o) {
+          var op = document.createElement('option');
+          op.value = o[0]; op.textContent = o[1];
+          inp.appendChild(op);
+        });
+        if (!os.some(function (o) { return o[0] === c.v[p.k]; })) c.v[p.k] = os.length ? os[0][0] : '';
+        inp.value = c.v[p.k];
+      } else {
+        if (p.t === 'raw') { inp = document.createElement('textarea'); inp.rows = 3; }
+        else { inp = document.createElement('input'); inp.type = 'text'; }
+        inp.value = c.v[p.k];
+        if (p.ph) inp.placeholder = p.ph;
+        inp.setAttribute('autocomplete', 'off');
+        inp.setAttribute('autocapitalize', 'none');
+        inp.spellcheck = false;
+        if (p.t === 'num') inp.inputMode = (p.min !== undefined && p.min >= 0) ? (p.dec ? 'decimal' : 'numeric') : 'text';
+      }
+      inp.id = 'cf_' + p.k;
+      inp.dataset.k = p.k;
+      if (p.t === 'num') {
+        var step = document.createElement('div');
+        step.className = 'step wide';
+        var bm = document.createElement('button'); bm.type = 'button'; bm.dataset.d = '-1'; bm.textContent = '−'; bm.setAttribute('aria-label', 'Diminuir');
+        var bp = document.createElement('button'); bp.type = 'button'; bp.dataset.d = '1'; bp.textContent = '+'; bp.setAttribute('aria-label', 'Aumentar');
+        step.appendChild(bm); step.appendChild(inp); step.appendChild(bp);
+        w.appendChild(step);
+      } else {
+        w.appendChild(inp);
+      }
+      if (p.chips) {
+        var ch = document.createElement('div');
+        ch.className = 'chips';
+        p.chips.forEach(function (x) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'btn'; b.dataset.chip = x[1]; b.dataset.k = p.k; b.textContent = x[0];
+          ch.appendChild(b);
+        });
+        w.appendChild(ch);
+      }
+      var s = document.createElement('span');
+      s.className = 'stt';
+      s.hidden = true;
+      w.appendChild(s);
+      box.appendChild(w);
+      cform.rows.push({ p: p, w: w, inp: inp, st: s });
+    });
+    if (m.id === 'custom') buildNums();
+  }
+
+  function updateForm(m) {
+    var c = cctx(m);
+    cform.rows.forEach(function (r) {
+      var vis = pvis(r.p, c);
+      r.w.hidden = !vis;
+      var res = vis ? check(r.p, c) : {};
+      r.st.hidden = !res.msg;
+      r.st.className = 'stt' + (res.bad ? ' bad' : '');
+      r.st.textContent = res.msg || '';
+    });
+  }
+
+  function ccommands() {
+    var m = curCmd(), c = cctx(m);
+    var res = { out: [], miss: false, bad: false, notes: [], count: 0 };
+    m.p.forEach(function (p) {
+      if (!pvis(p, c)) return;
+      var r = check(p, c);
+      if (r.block) res.miss = true;
+      if (r.bad) res.bad = true;
+    });
+    if (!res.miss) {
+      var r = m.f(c);
+      res.out = (Array.isArray(r) ? r : [r]).filter(Boolean);
+    }
+    if (m.nf) res.notes = m.nf(c);
+    return res;
+  }
+
+  // ---------- comando livre: acha os números e deixa mudar ----------
+  function findNums(s) {
+    var re = /-?\d+(?:\.\d+)?/g, m, out = [];
+    while ((m = re.exec(s))) {
+      var a = m.index, b = a + m[0].length;
+      var pre = a > 0 ? s.charAt(a - 1) : '';
+      var post = s.slice(b);
+      if (/[A-Za-z_:]/.test(pre)) continue;
+      if (/^[A-Za-z_]/.test(post) && !/^[LlsdtbfDSB](?![A-Za-z0-9_])/.test(post)) continue;
+      out.push({ s: a, e: b, v: m[0] });
+    }
+    return out;
+  }
+  function buildNums() {
+    var raw = cvals(CUSTOM).raw;
+    var nums = findNums(raw);
+    var box = $('#cnums');
+    box.innerHTML = '';
+    $('#cnumsEmpty').hidden = nums.length > 0;
+    nums.forEach(function (n, i) {
+      var f = document.createElement('div');
+      f.className = 'field';
+      var lb = document.createElement('span');
+      lb.className = 'lbl';
+      var prev = raw.slice(0, n.s).trim().split(/\s+/).pop().slice(-16);
+      lb.textContent = '#' + (i + 1) + (prev ? ' · ' + prev : '');
+      var step = document.createElement('div');
+      step.className = 'step wide';
+      var bm = document.createElement('button'); bm.type = 'button'; bm.dataset.d = '-1'; bm.textContent = '−'; bm.setAttribute('aria-label', 'Diminuir');
+      var inp = document.createElement('input');
+      inp.type = 'text'; inp.inputMode = 'text'; inp.value = n.v; inp.dataset.i = String(i);
+      inp.setAttribute('autocomplete', 'off'); inp.setAttribute('aria-label', 'Número ' + (i + 1));
+      var bp = document.createElement('button'); bp.type = 'button'; bp.dataset.d = '1'; bp.textContent = '+'; bp.setAttribute('aria-label', 'Aumentar');
+      step.appendChild(bm); step.appendChild(inp); step.appendChild(bp);
+      f.appendChild(lb); f.appendChild(step);
+      box.appendChild(f);
+    });
+  }
+  function setNum(i, v) {
+    if (!/^-?\d+(\.\d+)?$/.test(v)) return;
+    var cv = cvals(CUSTOM), nums = findNums(cv.raw);
+    if (!nums[i]) return;
+    cv.raw = cv.raw.slice(0, nums[i].s) + v + cv.raw.slice(nums[i].e);
+    var rawEl = $('#cf_raw');
+    if (rawEl) rawEl.value = cv.raw;
+    if (findNums(cv.raw).length !== nums.length) buildNums();
+    sync();
+  }
+
+  // ---------- lista de comandos ----------
+  function renderPicks() {
+    var words = norm(st.cq.trim()).split(/\s+/).filter(Boolean);
+    var box = $('#cpicks');
+    box.innerHTML = '';
+    var groups = {}, order = [], any = false;
+    CMDS.forEach(function (m) {
+      if (!cmdAvail(m)) return;
+      var hay = norm(m.pt + ' ' + m.d + ' ' + (m.k || '') + ' ' + m.id + ' ' + m.g);
+      if (!words.every(function (w) { return hay.indexOf(w) !== -1; })) return;
+      any = true;
+      if (!groups[m.g]) { groups[m.g] = []; order.push(m.g); }
+      groups[m.g].push(m);
+    });
+    order.forEach(function (g) {
+      var h = document.createElement('div');
+      h.className = 'grp'; h.textContent = g;
+      box.appendChild(h);
+      var wrap = document.createElement('div');
+      wrap.className = 'picks';
+      groups[g].forEach(function (m) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pick' + (m.go ? ' go' : '');
+        b.dataset.id = m.id;
+        b.setAttribute('aria-pressed', String(!m.go && m.id === st.csel));
+        var t = document.createElement('span'); t.className = 'pt'; t.textContent = m.pt;
+        var d = document.createElement('span'); d.className = 'd'; d.textContent = m.d;
+        b.appendChild(t); b.appendChild(d);
+        wrap.appendChild(b);
+      });
+      box.appendChild(wrap);
+    });
+    $('#cempty').hidden = any;
+  }
+
+  function syncCmd() {
+    var m = curCmd();
+    if (!m || m.go || !cmdAvail(m)) {
+      m = CMDS.filter(function (x) { return !x.go && cmdAvail(x); })[0];
+      st.csel = m.id;
+    }
+    var pk = st.cq + '|' + st.csel + '|' + st.ed;
+    if (cform.picks !== pk) { cform.picks = pk; renderPicks(); }
+    var key = m.id + '|' + st.ed + '|' + st.ver;
+    if (cform.key !== key) {
+      cform.key = key;
+      $('#ctitle').textContent = m.pt;
+      $('#cdesc').textContent = m.d;
+      var nt = $('#cnote');
+      nt.textContent = m.n || '';
+      nt.hidden = !m.n;
+      buildForm(m);
+    }
+    $('#cnumsWrap').hidden = m.id !== 'custom';
+    updateForm(m);
+  }
+
+  // ---------- sincronizar tela ----------
+  function syncRows(rs, selObj, q, availFn, maxFn, statusFn, lvlOn) {
+    var qq = q.trim().toLowerCase();
+    var qid = qq.replace(/\s+/g, '_');
+    var any = false;
+    rs.forEach(function (r) {
+      var e = r.e;
+      var match = !qq || e.pt.toLowerCase().indexOf(qq) !== -1 || e.id.indexOf(qid) !== -1;
+      var show = availFn(e) && match;
+      r.row.hidden = !show;
+      if (show) any = true;
+      var on = e.id in selObj;
+      r.cb.checked = on;
+      r.row.classList.toggle('off', !on);
+      if (document.activeElement !== r.inp) r.inp.value = on ? String(selObj[e.id]) : '';
+      r.maxEl.textContent = maxFn(e);
+      var s = on ? statusFn(e, e.id) : { cls: '', txt: '' };
+      r.stEl.className = 'stt ' + s.cls;
+      r.stEl.textContent = s.txt;
+      r.stEl.hidden = !s.txt;
+    });
+    return any;
+  }
+
+  function sync() {
+    document.querySelectorAll('.seg button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(st[b.dataset.k] === b.dataset.v));
+    });
+    var isEnch = st.kind === 'ench';
+    var isPot = st.kind === 'potion';
+    var isCmd = st.kind === 'cmd';
+    var itemMode = isEnch && st.mode === 'item';
+    var gear = st.cat === 'tool' || st.cat === 'armor';
+
+    $('#verField').hidden = st.ed !== 'java';
+    $('#modeField').hidden = !isEnch;
+    $('#pmodeField').hidden = !isPot || st.ed !== 'java';
+    $('#catField').hidden = !itemMode;
+    $('#matField').hidden = !(itemMode && gear);
+    $('#pieceField').hidden = !(itemMode && gear);
+    $('#otherField').hidden = !(itemMode && st.cat === 'other');
+    $('#customField').hidden = !(itemMode && st.cat === 'custom');
+    $('#ptypeField').hidden = !isPot || pm() !== 'item';
+    $('#enchCard').hidden = !isEnch;
+    $('#potCard').hidden = !isPot;
+    $('#cmdCard').hidden = !isCmd;
+    var isArea = st.kind === 'area';
+    $('#areaCard').hidden = !isArea;
+    if (isArea) {
+      ['w', 'h', 'd'].forEach(function (k) {
+        var el = $('#a' + k);
+        if (document.activeElement !== el) el.value = st['a' + k];
+      });
+      drawArea();
+    }
+    $('#hideField').hidden = pm() !== 'effect';
+    if (isCmd) syncCmd();
+    $('#targetField').hidden = isArea || (isCmd && !!curCmd().nt);
+
+    if (isEnch) {
+      var any = syncRows(rows, st.sel, st.q, avail,
+        function (e) { return avail(e) ? 'máximo no jogo: ' + gameMax(e) : ''; }, status);
+      GROUPS.forEach(function (g) {
+        var vis = groupEls[g].rows.some(function (r) { return !r.row.hidden; });
+        groupEls[g].head.hidden = !vis;
+      });
+      $('#empty').hidden = any;
+    } else if (isPot) {
+      var pany = syncRows(prows, st.psel, st.pq, pavail,
+        function (e) { return pavail(e) && e.inst ? 'efeito instantâneo' : ''; }, pstatus);
+      $('#pempty').hidden = pany;
+      $('#dur').disabled = st.inf;
+      $('#unit').disabled = st.inf;
+      var ds = durStatus();
+      var di = $('#durinfo');
+      di.className = 'hint ' + ds.cls;
+      di.textContent = ds.txt;
+    }
+    renderDock();
+  }
+
+  // ---------- eventos ----------
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () { st[b.dataset.k] = b.dataset.v; sync(); });
+  });
+  $('#ver').addEventListener('change', function (ev) { st.ver = ev.target.value; sync(); });
+  $('#cat').addEventListener('change', function (ev) {
+    st.cat = ev.target.value;
+    refillPieceMat();
+    sync();
+  });
+  $('#piece').addEventListener('change', function (ev) { st.piece = ev.target.value; sync(); });
+  $('#mat').addEventListener('change', function (ev) { st.mat = ev.target.value; sync(); });
+  $('#other').addEventListener('change', function (ev) { st.other = ev.target.value; sync(); });
+  $('#ptype').addEventListener('change', function (ev) { st.ptype = ev.target.value; sync(); });
+  $('#custom').addEventListener('input', function (ev) { st.custom = ev.target.value; sync(); });
+  $('#target').addEventListener('input', function (ev) { st.target = ev.target.value; sync(); });
+  $('#q').addEventListener('input', function (ev) { st.q = ev.target.value; sync(); });
+  $('#pq').addEventListener('input', function (ev) { st.pq = ev.target.value; sync(); });
+
+  // listas (encantamentos e efeitos usam a mesma lógica, cada um com sua seleção)
+  function bindList(el, getSel, getList, defLevel) {
+    el.addEventListener('change', function (ev) {
+      var row = ev.target.closest('.row');
+      if (!row || ev.target.type !== 'checkbox') return;
+      var id = row.dataset.id, sel = getSel();
+      if (ev.target.checked) {
+        var e = getList().filter(function (x) { return x.id === id; })[0];
+        sel[id] = String(defLevel(e));
+      } else {
+        delete sel[id];
+      }
+      sync();
+    });
+    el.addEventListener('input', function (ev) {
+      var row = ev.target.closest('.row');
+      if (!row || ev.target.type !== 'text') return;
+      var v = ev.target.value.replace(/\D/g, '').slice(0, 9);
+      ev.target.value = v;
+      getSel()[row.dataset.id] = v;
+      sync();
+    });
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-d]');
+      if (!b) return;
+      var id = b.closest('.row').dataset.id, sel = getSel();
+      var n = parseInt(sel[id], 10); if (!(n >= 1)) n = 1;
+      sel[id] = String(Math.max(1, n + parseInt(b.dataset.d, 10)));
+      sync();
+    });
+  }
+  bindList(list, function () { return st.sel; }, function () { return E; }, function (e) { return gameMax(e) || 1; });
+  bindList(plist, function () { return st.psel; }, function () { return P; }, function () { return 1; });
+
+  $('#all').addEventListener('click', function () {
+    E.forEach(function (e) { if (avail(e) && !(e.id in st.sel)) st.sel[e.id] = String(gameMax(e)); });
+    sync();
+  });
+  $('#none').addEventListener('click', function () { st.sel = {}; sync(); });
+  $('#maxgame').addEventListener('click', function () {
+    E.forEach(function (e) { if (avail(e) && (e.id in st.sel)) st.sel[e.id] = String(gameMax(e)); });
+    sync();
+  });
+  function digits(el) {
+    el.addEventListener('input', function (ev) {
+      ev.target.value = ev.target.value.replace(/\D/g, '').slice(0, 9);
+    });
+  }
+  digits($('#allv')); digits($('#pallv'));
+  $('#apply').addEventListener('click', function () {
+    var n = parseInt($('#allv').value, 10);
+    if (!(n >= 1)) { $('#allv').focus(); return; }
+    Object.keys(st.sel).forEach(function (id) { st.sel[id] = String(n); });
+    sync();
+  });
+  $('#pnone').addEventListener('click', function () { st.psel = {}; sync(); });
+  $('#papply').addEventListener('click', function () {
+    var n = parseInt($('#pallv').value, 10);
+    if (!(n >= 1)) { $('#pallv').focus(); return; }
+    Object.keys(st.psel).forEach(function (id) { st.psel[id] = String(n); });
+    sync();
+  });
+
+  // tempo da poção
+  $('#dur').value = st.dur;
+  $('#dur').addEventListener('input', function (ev) {
+    var v = ev.target.value.replace(/\D/g, '').slice(0, 9);
+    ev.target.value = v; st.dur = v; sync();
+  });
+  $('#unit').addEventListener('change', function (ev) { st.unit = ev.target.value; sync(); });
+  $('#inf').addEventListener('change', function (ev) { st.inf = ev.target.checked; sync(); });
+  $('#hide').addEventListener('change', function (ev) { st.hide = ev.target.checked; sync(); });
+
+  // área: o pedido é para Bedrock, então a aba já abre nessa edição
+  document.querySelector('[data-v="area"]').addEventListener('click', function () { st.ed = 'bedrock'; sync(); });
+  $('#sizes').addEventListener('input', function (ev) {
+    var k = ev.target.dataset.s;
+    ev.target.value = ev.target.value.replace(/\D/g, '').slice(0, 3);
+    st['a' + k] = ev.target.value;
+    sync();
+  });
+  $('#sizes').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    var k = b.dataset.s;
+    var n = (parseInt(st['a' + k], 10) || 0) + parseInt(b.dataset.d, 10);
+    st['a' + k] = String(Math.min(AMAX, Math.max(1, n)));
+    sync();
+  });
+  $('#ay').addEventListener('change', function (ev) { st.ay = ev.target.value; sync(); });
+  $('#am').addEventListener('change', function (ev) { st.am = ev.target.value; sync(); });
+
+  // juntar tudo
+  $('#join').addEventListener('click', function () { st.joined = !st.joined; sync(); });
+  $('#nobar').addEventListener('change', function (ev) { st.nobar = ev.target.checked; sync(); });
+
+  $('#cmds').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.all) copy(joinedText(), b);
+    else if (b.dataset.i) copy(current[parseInt(b.dataset.i, 10)], b);
+  });
+
+  // comandos: busca, lista e campos
+  $('#cq').addEventListener('input', function (ev) { st.cq = ev.target.value; sync(); });
+  $('#cpicks').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button.pick');
+    if (!b) return;
+    var m = byId(b.dataset.id);
+    if (m.go) { st.kind = m.go; sync(); window.scrollTo(0, 0); return; }
+    st.csel = m.id;
+    sync();
+    $('#ced').scrollIntoView({ block: 'start' });
+  });
+
+  var cf = $('#cform');
+  cf.addEventListener('input', function (ev) {
+    var el = ev.target, k = el.dataset.k;
+    if (!k || el.tagName === 'SELECT') return;
+    var m = curCmd();
+    var p = m.p.filter(function (x) { return x.k === k; })[0];
+    var v = clean(p, el.value);
+    if (v !== el.value) el.value = v;
+    cvals(m)[k] = v;
+    if (m.id === 'custom' && k === 'raw') buildNums();
+    sync();
+  });
+  cf.addEventListener('change', function (ev) {
+    var el = ev.target, k = el.dataset.k;
+    if (!k || el.tagName !== 'SELECT') return;
+    var m = curCmd(), c = cctx(m);
+    c.v[k] = el.value;
+    if (m.on) m.on(c, k);
+    if (m.dyn) cform.key = '';
+    sync();
+  });
+  cf.addEventListener('click', function (ev) {
+    var m = curCmd(), c = cctx(m);
+    var chip = ev.target.closest('button[data-chip]');
+    if (chip) {
+      var k = chip.dataset.k, inp = cf.querySelector('#cf_' + k);
+      c.v[k] = chip.dataset.chip;
+      if (inp) inp.value = chip.dataset.chip;
+      sync();
+      return;
+    }
+    var b = ev.target.closest('button[data-d]');
+    if (!b) return;
+    var input = b.parentNode.querySelector('input');
+    var kk = input.dataset.k;
+    var p = m.p.filter(function (x) { return x.k === kk; })[0];
+    var cur = parseFloat(input.value);
+    if (isNaN(cur)) cur = parseFloat(p.def) || 0;
+    var curDigits = (input.value.split('.')[1] || '').length;
+    var step = p.step || (p.dec && curDigits ? Math.pow(10, -curDigits) : 1);
+    var digits = Math.max((String(step).split('.')[1] || '').length, curDigits);
+    var nv = cur + parseInt(b.dataset.d, 10) * step;
+    var mn = lim(p, 'min', c);
+    if (mn !== undefined && nv < mn) nv = mn;
+    var out = nv.toFixed(digits);
+    input.value = out;
+    c.v[kk] = out;
+    sync();
+  });
+
+  var cn = $('#cnums');
+  cn.addEventListener('input', function (ev) {
+    var el = ev.target;
+    if (el.dataset.i === undefined) return;
+    var v = el.value.replace(/[^0-9.\-]/g, '');
+    if (v !== el.value) el.value = v;
+    setNum(parseInt(el.dataset.i, 10), v);
+  });
+  cn.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-d]');
+    if (!b) return;
+    var input = b.parentNode.querySelector('input');
+    var cur = parseFloat(input.value);
+    if (isNaN(cur)) return;
+    var digits = (input.value.split('.')[1] || '').length;
+    var nv = (cur + parseInt(b.dataset.d, 10) * (digits ? Math.pow(10, -digits) : 1)).toFixed(digits);
+    input.value = nv;
+    setNum(parseInt(input.dataset.i, 10), nv);
+  });
+
+  sync();
+})();
+</script>
+</body>
+</html>
